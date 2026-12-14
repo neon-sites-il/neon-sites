@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon · אתר לעסק שלך תוך 48 שעות</title>
+<meta name="description" content="אתר של עמוד אחד לעסקים קטנים: מחירון, תמונות, וואטסאפ וניווט. רואים טיוטה בחינם לפני שמשלמים. 349 ₪.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--ink:#121212;--muted:#615d55;--line:#dcd6ca;--acc:#ff5a1f;--dark:#121212;--on-dark:#f4f1ea}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Assistant,sans-serif;font-size:18px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:24px}
+h1,h2,h3,.logo{font-family:Rubik,sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:22px}
+.logo{font-weight:800;font-size:22px;display:flex;align-items:center;gap:10px}
+.logo i{font-style:normal;width:30px;height:30px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:17px}
+nav a.s{font-weight:700;font-size:16px;border-bottom:2px solid var(--ink)}
+.hero{padding-block:36px 24px}
+h1{font-weight:800;font-size:clamp(44px,8.4vw,104px);line-height:.98;letter-spacing:-.02em;max-width:12ch}
+.hero p{font-size:21px;color:var(--muted);max-width:40ch;margin-top:22px}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:var(--acc);color:#fff;font-weight:700;font-size:18px;padding:16px 28px;border-radius:999px;transition:transform .2s ease-out}
+.go:hover{transform:translateY(-2px)}
+.go small{font-weight:400;opacity:.9}
+.fine{font-size:15px;color:var(--muted);margin-top:12px}
+.phones{display:flex;justify-content:center;gap:0;margin-top:48px;padding-bottom:8px}
+.phone{width:min(31vw,280px);border-radius:clamp(20px,4vw,38px);border:clamp(5px,1vw,10px) solid var(--ink);overflow:hidden;background:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.5);aspect-ratio:390/844}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.phone:nth-child(1){transform:rotate(5deg) translate(-14%,6%)}
+.phone:nth-child(2){position:relative;z-index:2}
+.phone:nth-child(3){transform:rotate(-5deg) translate(14%,6%)}
+.caps{display:flex;justify-content:center;gap:clamp(16px,6vw,90px);font-size:14px;color:var(--muted);margin-top:28px}
+section{padding-block:80px}
+h2{font-weight:800;font-size:clamp(32px,5vw,56px);line-height:1.04;letter-spacing:-.015em;max-width:16ch}
+.lede{color:var(--muted);max-width:44ch;margin-top:14px;font-size:19px}
+.why{display:grid;gap:40px;border-top:1px solid var(--line)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.vs div{padding:22px}
+.vs div+div{border-inline-start:1px solid var(--line);background:#fffaf6}
+.vs b{font-family:Rubik;display:block;margin-bottom:10px}
+.vs ul{padding-inline-start:18px;color:var(--muted);font-size:16px}
+.vs li{margin-bottom:6px}
+.steps{list-style:none;padding:0;margin-top:40px;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:72px 1fr;gap:8px 20px;padding:26px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps .n{font-family:Rubik;font-weight:800;font-size:44px;line-height:1;color:var(--acc)}
+.steps h3{font-size:24px;line-height:1.2}
+.steps p{color:var(--muted);grid-column:2}
+.dark{background:var(--dark);color:var(--on-dark)}
+.dark .lede{color:#b3ada2}
+.price{display:grid;gap:32px;margin-top:40px;align-items:start}
+.big{font-family:Rubik;font-weight:800;font-size:clamp(88px,16vw,160px);line-height:.9;letter-spacing:-.03em}
+.big span{font-size:.3em;font-weight:500;letter-spacing:0}
+.was{color:#b3ada2;margin-top:12px}
+.was s{opacity:.8}
+.inc{list-style:none;padding:0}
+.inc li{padding:14px 0;border-bottom:1px solid #2d2b28;display:flex;justify-content:space-between;gap:16px}
+.inc li span{color:#b3ada2}
+.dark .go{margin-top:32px}
+.faq details{border-top:1px solid var(--line);padding:22px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{font-family:Rubik;font-weight:700;font-size:21px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-weight:500;color:var(--acc)}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);margin-top:10px;max-width:60ch}
+.end{text-align:start;padding-block:96px}
+.end h2{max-width:14ch}
+.alt{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.alt a.l{font-weight:700;border-bottom:2px solid var(--ink)}
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{text-decoration:underline}
+bdi{unicode-bidi:isolate}
+@media(min-width:900px){.why{grid-template-columns:1fr 1fr;align-items:center}.price{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(3,1fr);gap:28px}.steps li{grid-template-columns:1fr;border-bottom:0!important}.steps p{grid-column:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a class="logo" href="#"><i>N</i>Neon</a><a class="s" href="#start">טיוטה בחינם</a></nav>
+
+  <header class="hero">
+    <h1>אתר לעסק שלך. מוכן תוך 48 שעות.</h1>
+    <p>עמוד אחד, מותאם לנייד, עם המחירון, התמונות, כפתור וואטסאפ וניווט בוויז. בונים לך טיוטה בחינם, ומשלמים רק אם אהבת.</p>
+    <a class="go" href="#start">בנו לי טיוטה <small>חינם, תוך 24 שעות</small></a>
+    <p class="fine">בלי פגישות, בלי טפסים ארוכים, בלי מנוי חודשי.</p>
+    <div class="phones" id="samples">
+      <a class="phone" href="samples/nails/index.html"><img src="img/nails-phone.jpg" alt="אתר לדוגמה לסטודיו ציפורניים"></a>
+      <a class="phone" href="samples/barber/index.html"><img src="img/barber-phone.jpg" alt="אתר לדוגמה למספרה"></a>
+      <a class="phone" href="samples/tutor/index.html"><img src="img/tutor-phone.jpg" alt="אתר לדוגמה למורה פרטי"></a>
+    </div>
+    <div class="caps"><span>סטודיו לציפורניים</span><span>ברברשופ</span><span>מורה פרטי</span></div>
+  </header>
+</div>
+
+<section class="wrap">
+  <div class="why" style="padding-top:64px">
+    <div>
+      <h2>אינסטגרם זה לא אתר.</h2>
+      <p class="lede">מי שמחפש "לק ג׳ל בחולון" בגוגל לא מגיע לפיד שלך. הוא מגיע למי שיש לו אתר, עם מחיר, כתובת וכפתור.</p>
+    </div>
+    <div class="vs">
+      <div><b>רק אינסטגרם</b><ul><li>לא מופיע בחיפוש בגוגל</li><li>המחירים קבורים בהיילייטס</li><li>לקוח צריך לשלוח הודעה כדי לדעת הכל</li></ul></div>
+      <div><b>עם Neon</b><ul><li>מופיע בגוגל ובמפות</li><li>מחירון ושעות במבט אחד</li><li>תור בלחיצה אחת בוואטסאפ</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="how" style="padding-top:0">
+  <h2>שלושה צעדים. אחד מהם עליך.</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><h3>שולחים לנו את שם העסק</h3><p>קישור לאינסטגרם או לגוגל מספיק. משם אנחנו לוקחים את השאר.</p></li>
+    <li><span class="n">2</span><h3>מקבלים טיוטה, בחינם</h3><p>תוך 24 שעות האתר שלך מחכה לך בטלפון. אפשר לבקש שינויים.</p></li>
+    <li><span class="n">3</span><h3>אהבת? עולים לאוויר</h3><p>משלמים בביט, מקבלים קבלה, והאתר באוויר תוך 48 שעות.</p></li>
+  </ol>
+</section>
+
+<section class="dark" id="price">
+  <div class="wrap">
+    <h2>מחיר אחד. פעם אחת.</h2>
+    <p class="lede">מחיר השקה לשלושת העסקים הראשונים, בתמורה להמלצה קצרה.</p>
+    <div class="price">
+      <div>
+        <div class="big">249<span> ₪</span></div>
+        <p class="was">אחר כך <s>349 ₪</s>. עוסק פטור, אין מע"מ.</p>
+        <a class="go" href="#start">אני רוצה טיוטה</a>
+      </div>
+      <ul class="inc">
+        <li>אתר עמוד אחד מותאם לנייד<span>כלול</span></li>
+        <li>וואטסאפ, חיוג וניווט בוויז<span>כלול</span></li>
+        <li>אחסון על כתובת שלנו<span>כלול</span></li>
+        <li>סבב תיקונים אחד<span>כלול</span></li>
+        <li><b style="font-weight:400">דומיין משלך (<bdi>.co.il</bdi>)</b><span>+99 ₪</span></li>
+        <li>עדכונים שוטפים<span>49 ₪ לחודש, לא חובה</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap faq" id="faq">
+  <h2 style="margin-bottom:28px">שאלות</h2>
+  <details><summary>מה אם לא אהבתי את הטיוטה?</summary><p>לא משלמים כלום, והטיוטה נמחקת תוך 14 יום.</p></details>
+  <details><summary>מה צריך לשלוח?</summary><p>שם העסק, שירותים ומחירים, כמה תמונות, טלפון וכתובת. אם יש לך אינסטגרם פעיל, לרוב נסתדר משם.</p></details>
+  <details><summary>אפשר לשנות דברים אחר כך?</summary><p>סבב תיקונים אחד כלול. אחריו 49 ₪ לסבב, או עדכונים שוטפים ב-49 ₪ לחודש.</p></details>
+  <details><summary>האתר יופיע בגוגל?</summary><p>כן. אנחנו מגדירים כותרת ותיאור לגוגל, ומחברים את האתר לפרופיל העסק שלך במפות.</p></details>
+</section>
+
+<section class="wrap end" id="start">
+  <h2>רוצה לראות את האתר שלך לפני שמשלמים?</h2>
+  <p class="lede">שלחו לנו את שם העסק. טיוטה תחכה לכם תוך 24 שעות.</p>
+  <div class="alt">
+    <a class="go" href="https://ig.me/m/neon.sites">הודעה באינסטגרם</a>
+  </div>
+</section>
+
+<div class="wrap"><footer><span>Neon · אתרים לעסקים קטנים</span><a href="terms.html">תנאי שירות ופרטיות</a></footer></div>
+</body>
+</html>

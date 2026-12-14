@@ -1,2 +1,2 @@
-# neon-sites
-Neon - websites for small businesses
+# Neon
+One-page websites for small businesses in Israel.

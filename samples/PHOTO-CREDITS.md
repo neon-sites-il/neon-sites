@@ -1,0 +1,13 @@
+# Photo sources (all Pexels License: free for commercial use, no payment, attribution optional)
+Do not sell the photos unaltered or imply the people shown endorse a business.
+- barber/hero: https://www.pexels.com/photo/barber-cutting-person-s-hair-2076930/
+- barber/g1: https://www.pexels.com/photo/barber-cutting-hair-5584458/
+- barber/g2: https://www.pexels.com/photo/barber-cutting-man-s-hair-1836983/
+- barber/g3: https://www.pexels.com/photo/person-cutting-hair-of-man-2076932/
+- nails/hero: https://www.pexels.com/photo/pink-manicure-939836/
+- nails/g1: https://www.pexels.com/photo/close-up-of-hand-with-elegant-nail-art-design-35031996/
+- nails/g2: https://www.pexels.com/photo/hands-with-professional-manicure-done-16363470/
+- nails/g3: https://www.pexels.com/photo/closeup-shot-of-a-woman-in-a-nail-salon-receiving-a-manicure-by-a-beautician-with-nail-file-woman-getting-nail-manicure-19239100/
+- tutor/hero: https://www.pexels.com/photo/woman-in-white-shirt-sitting-beside-brown-wooden-table-with-white-smartphone-8472919/
+- tutor/g1: https://www.pexels.com/photo/person-studying-and-writing-notes-on-paper-6958531/
+- tutor/g2: https://www.pexels.com/photo/teacher-teaching-a-lesson-8617740/

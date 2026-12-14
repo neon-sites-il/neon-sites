@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אבי · ברברשופ ברחובות</title>
+<meta name="description" content="תספורת גברים וזקן ברחובות. תור מדויק, בלי לחכות.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111110;--ink:#f2ede4;--muted:#a39d92;--brass:#c9a46a;--line:#2a2926}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Heebo,sans-serif;font-size:17px;line-height:1.65;padding-bottom:90px}
+a{color:inherit;text-decoration:none}
+.demo{background:var(--brass);color:#111;font-size:13px;text-align:center;padding:6px 16px}
+.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(.35) contrast(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#111110 8%,rgba(17,17,16,.55) 45%,rgba(17,17,16,.1))}
+.hero .in{position:relative;z-index:1;padding:0 24px 40px;width:100%;max-width:1100px;margin-inline:auto}
+.top{position:absolute;top:0;inset-inline:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;font-weight:700;font-size:15px}
+.top .open{display:flex;gap:8px;align-items:center}
+.top .open i{width:8px;height:8px;border-radius:50%;background:#5bd47a;display:inline-block}
+h1{font-family:Karantina,sans-serif;font-weight:700;font-size:clamp(96px,26vw,220px);line-height:.82}
+h1 small{display:block;font-size:.32em;color:var(--brass);line-height:1.1;margin-top:10px}
+.hero p{max-width:30ch;color:#d9d3c7;margin-top:14px;font-size:19px}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:24px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-top:8px}
+.facts div{padding:18px 0;text-align:center}
+.facts b{display:block;font-weight:700;font-size:32px;line-height:1;color:var(--brass)}
+.facts span{font-size:13px;color:var(--muted)}
+section{padding-block:56px}
+h2{font-family:Karantina;font-size:64px;line-height:.9;margin-bottom:24px}
+.menu ul{padding:0}
+.menu li{list-style:none;display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.menu b{font-size:20px}
+.menu .p{font-family:Heebo;font-weight:700;font-size:28px;line-height:1;color:var(--brass);grid-row:span 2;align-self:center}
+.menu small{color:var(--muted);font-size:14px}
+.gal{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:220px 220px;gap:8px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:4px;filter:grayscale(.2)}
+.gal img:first-child{grid-row:span 2}
+blockquote{font-size:24px;line-height:1.45;font-weight:500;max-width:28ch}
+blockquote+p{color:var(--muted);margin-top:10px;font-size:15px}
+.visit{display:grid;gap:28px}
+table{border-collapse:collapse;width:100%;max-width:420px}
+td{padding:8px 0;border-bottom:1px solid var(--line)} td:last-child{text-align:end;color:var(--muted)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 22px;border:1px solid var(--ink);border-radius:2px;font-weight:700;font-size:15px}
+.cta{position:fixed;inset-inline:0;bottom:0;z-index:5;padding:12px 16px;background:linear-gradient(transparent,var(--bg) 40%)}
+.cta a{display:flex;justify-content:center;max-width:520px;margin-inline:auto;background:var(--brass);color:#111;font-weight:700;font-size:18px;padding:16px;border-radius:2px}
+footer{color:var(--muted);font-size:13px;padding-block:28px;border-top:1px solid var(--line)}
+@media(min-width:860px){.visit{grid-template-columns:1fr 1fr}.gal{grid-template-rows:300px 300px}.facts{max-width:640px}}
+</style>
+</head>
+<body>
+<div class="demo">אתר לדוגמה של Neon. העסק והתוכן להמחשה בלבד.</div>
+<header class="hero">
+  <img src="img/hero.jpg" alt="ספר מעצב תספורת פייד ללקוח">
+  <div class="top"><span>רחובות</span><span class="open"><i></i>פתוח היום עד 20:00</span></div>
+  <div class="in">
+    <h1>אבי<small>ברברשופ · רחובות</small></h1>
+    <p>פייד נקי, זקן מדויק, ותור שמתחיל בזמן. 15 שנה באותו כיסא.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="facts"><div><b>15</b><span>שנות ניסיון</span></div><div><b>20</b><span>דקות לתספורת</span></div><div><b>0</b><span>דקות המתנה</span></div></div>
+
+  <section class="menu" id="menu">
+    <h2>מחירון</h2>
+    <ul>
+      <li><b>תספורת גברים</b><span class="p">70</span><small>פייד, מספריים או מכונה</small></li>
+      <li><b>תספורת + זקן</b><span class="p">100</span><small>כולל מגבת חמה וקו מתער</small></li>
+      <li><b>עיצוב זקן</b><span class="p">40</span><small>קיצור, קווים ושמן זקן</small></li>
+      <li><b>ילדים עד גיל 12</b><span class="p">55</span><small>בסבלנות, עם מדבקה בסוף</small></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="gal">
+      <img src="img/g3.jpg" alt="תספורת בתהליך" loading="lazy">
+      <img src="img/g1.jpg" alt="מסרק ומספריים" loading="lazy">
+      <img src="img/g2.jpg" alt="עיצוב שיער עם מברשת" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <blockquote>"שלוש שנים אני מגיע. אף פעם לא חיכיתי יותר מחמש דקות, ואף פעם לא יצאתי עם משהו שלא ביקשתי."</blockquote>
+    <p>רועי, לקוח קבוע</p>
+  </section>
+
+  <section class="visit" id="visit">
+    <div>
+      <h2>מתי ואיפה</h2>
+      <table>
+        <tr><td>ראשון–חמישי</td><td>09:00–20:00</td></tr>
+        <tr><td>שישי</td><td>08:00–14:00</td></tr>
+        <tr><td>שבת</td><td>סגור</td></tr>
+      </table>
+    </div>
+    <div>
+      <p style="font-size:20px;margin-bottom:18px">הרצל 100, רחובות<br><span style="color:var(--muted);font-size:15px">חניה ברחוב, 2 דקות מהתחנה המרכזית</span></p>
+      <div class="btns"><a class="btn" href="https://waze.com/ul?q=%D7%94%D7%A8%D7%A6%D7%9C%20100%20%D7%A8%D7%97%D7%95%D7%91%D7%95%D7%AA">ניווט בוויז</a><a class="btn" href="tel:+972500000000">חיוג</a></div>
+    </div>
+  </section>
+  <footer>© אבי ברברשופ · נבנה ב-<a href="../../index.html" style="text-decoration:underline">Neon</a></footer>
+</div>
+<div class="cta"><a href="https://wa.me/972500000000">קביעת תור בוואטסאפ</a></div>
+</body>
+</html>
