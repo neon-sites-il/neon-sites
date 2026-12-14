@@ -4,106 +4,342 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>נוֹגָה · סטודיו לציפורניים בחולון</title>
-<meta name="description" content="לק ג׳ל, בנייה ועיצוב ציפורניים בסטודיו ביתי ושקט בחולון.">
+<meta name="description" content="לק ג׳ל, בנייה ועיצוב ציפורניים בסטודיו ביתי ושקט בחולון. לקוחה אחת בכל פעם.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/pearls.jpg">
 <style>
-:root{--bg:#f8f1ec;--ink:#3a2530;--muted:#87707a;--rose:#c98b8f;--soft:#efe1da;--line:#e4d3cb}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font-family:Assistant,sans-serif;font-size:18px;line-height:1.7;padding-bottom:90px}
+:root{
+  --bg:#f6efe9;--ink:#2b1b22;--muted:#7d6670;--rose:#b9767c;--soft:#ecdfd7;--line:#dccbc2;--night:#24161c;
+  --serif:Bellefair,"Times New Roman",serif;--sans:Assistant,system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.7;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit;text-decoration:none}
-.demo{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:6px 16px}
-.wrap{max-width:1040px;margin-inline:auto;padding-inline:24px}
-nav{display:flex;justify-content:space-between;align-items:center;padding-block:20px;font-size:15px;color:var(--muted)}
-nav b{font-family:Bellefair,serif;font-size:26px;color:var(--ink);font-weight:400}
-.hero{display:grid;gap:28px;padding-block:8px 48px;align-items:center}
-.arch{aspect-ratio:4/5;border-radius:999px 999px 14px 14px;overflow:hidden;max-width:420px;width:88%;justify-self:center}
-.arch img{width:100%;height:100%;object-fit:cover}
-h1{font-family:Bellefair,serif;font-weight:400;font-size:clamp(52px,13vw,96px);line-height:1}
-.hero p{color:var(--muted);font-size:20px;max-width:32ch;margin-top:14px}
-.pill{display:inline-block;margin-top:22px;background:var(--ink);color:var(--bg);padding:14px 28px;border-radius:999px;font-weight:700}
-section{padding-block:52px}
-h2{font-family:Bellefair,serif;font-weight:400;font-size:44px;line-height:1.1;margin-bottom:22px}
-.price{background:#fff;border-radius:24px;padding:8px 24px}
-.price div{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.price div:last-child{border:0}
-.price b{font-weight:600;font-size:19px}
-.price small{display:block;color:var(--muted);font-size:15px}
-.price span{font-family:Bellefair,serif;font-size:28px;white-space:nowrap}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
-.strip img:nth-child(2){margin-top:28px}
-.promise{display:grid;gap:20px}
-.promise div{border-top:1px solid var(--rose);padding-top:14px}
-.promise b{display:block;font-family:Bellefair,serif;font-size:26px;font-weight:400}
-.promise p{color:var(--muted)}
-blockquote{font-family:Bellefair,serif;font-size:30px;line-height:1.35;max-width:26ch}
-blockquote+p{color:var(--muted);margin-top:10px;font-size:15px}
-.visit{background:var(--soft);border-radius:28px;padding:32px 24px;display:grid;gap:20px}
-.visit table{border-collapse:collapse;width:100%}
-.visit td{padding:6px 0} .visit td:last-child{text-align:end}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{padding:12px 22px;border:1px solid var(--ink);border-radius:999px;font-weight:600;font-size:16px}
-.cta{position:fixed;inset-inline:0;bottom:0;z-index:5;padding:12px 16px;background:linear-gradient(transparent,var(--bg) 40%)}
-.cta a{display:flex;justify-content:center;max-width:520px;margin-inline:auto;background:var(--rose);color:#fff;font-weight:700;font-size:18px;padding:16px;border-radius:999px;box-shadow:0 10px 24px -12px rgba(58,37,48,.5)}
-footer{color:var(--muted);font-size:13px;padding-block:28px}
-@media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr}.promise{grid-template-columns:repeat(3,1fr)}.visit{grid-template-columns:1fr 1fr;padding:44px}}
+img{display:block;max-width:100%}
+.grade{filter:saturate(.88) contrast(1.03) sepia(.07)}
+.demo{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:6px 16px;position:relative;z-index:6}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(20px,4vw,48px)}
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px;font-size:15px;color:var(--muted)}
+.logo{font-family:var(--serif);font-size:28px;color:var(--ink);line-height:1}
+nav a.book{color:var(--ink);border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* hero */
+.hero{padding-block:clamp(24px,6vw,72px) 28px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(58px,13.5vw,168px);line-height:.98;letter-spacing:-.01em}
+h1 .soft{color:var(--rose)}
+.hero-row{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between;margin-top:26px}
+.hero-row p{color:var(--muted);font-size:20px;max-width:30ch;line-height:1.55}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:15px 28px;border-radius:999px;font-weight:700;transition:transform .25s var(--ease),background .25s}
+.pill:hover{transform:translateY(-2px);background:#000}
+.pill svg{width:18px;height:18px}
+.hero-media{position:relative;margin-top:clamp(28px,5vw,56px)}
+.hero-img{overflow:hidden;aspect-ratio:4/5;clip-path:inset(0% 7% 0% 7% round 999px 999px 24px 24px)}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.badge{position:absolute;inset-inline-start:2%;top:-34px;width:112px;height:112px;z-index:2}
+.badge svg{width:100%;height:100%;animation:spin 22s linear infinite}
+.badge text{font-family:var(--serif);font-size:13.2px;letter-spacing:.32em;fill:var(--ink)}
+.badge i{position:absolute;inset:0;margin:auto;width:42px;height:42px;border-radius:50%;background:var(--rose)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding-block:18px;margin-top:clamp(48px,8vw,96px);direction:ltr}
+.marquee-track{display:flex;width:max-content;animation:marq 34s linear infinite}
+.marquee span{font-family:var(--serif);font-size:clamp(30px,5vw,54px);white-space:nowrap;padding-inline:26px;direction:rtl}
+.marquee span::after{content:"✦";color:var(--rose);font-size:.45em;vertical-align:middle;margin-inline-start:52px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding-block:clamp(72px,10vw,132px)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6.4vw,80px);line-height:1.02;letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:38ch;margin-top:14px}
+
+/* shade picker */
+.shades{background:var(--night);color:#f2e7e0;border-radius:clamp(24px,4vw,40px);margin-inline:clamp(8px,1.5vw,20px);padding-block:clamp(56px,8vw,104px)}
+.shades .lede{color:#b9a6ad}
+.shades-grid{display:grid;gap:40px;align-items:center}
+.tips{width:100%;max-width:560px;justify-self:center;overflow:visible}
+@media(max-width:859px){.shades-grid{gap:0}.shades-text{display:contents}.shades-text>*{order:3}.shades-text h2{order:0}.shades-text .lede{order:1;margin-bottom:28px}.tips{order:2;max-width:340px}}
+.tips .nail{fill:var(--shade,#c4917a);transition:fill .7s var(--ease)}
+.tips g:nth-child(2) .nail{transition-delay:.06s}.tips g:nth-child(3) .nail{transition-delay:.12s}
+.tips g:nth-child(4) .nail{transition-delay:.18s}.tips g:nth-child(5) .nail{transition-delay:.24s}
+.shade-name{font-family:var(--serif);font-size:clamp(34px,4.6vw,56px);line-height:1.1;margin-top:28px;min-height:1.2em}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;margin-top:22px}
+.swatches button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:8px;font-size:14px;color:#cdbdc3;text-align:center;border-radius:12px;padding:6px 2px}
+.swatches button:focus-visible{outline:2px solid #f2e7e0;outline-offset:2px}
+.swatches i{width:48px;height:48px;border-radius:50%;background:var(--c);box-shadow:inset 0 -6px 10px rgba(0,0,0,.25),inset 0 4px 6px rgba(255,255,255,.25);transition:transform .3s var(--ease)}
+.swatches button[aria-pressed=true]{color:#fff}
+.swatches button[aria-pressed=true] i{transform:scale(1.12);outline:1.5px solid #f2e7e0;outline-offset:5px}
+.shades .pill{background:#f2e7e0;color:var(--night);margin-top:30px}
+
+/* gallery */
+.gallery{padding-block:clamp(56px,8vw,96px) 0;overflow:hidden}
+.gallery-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.gallery-head small{color:var(--muted);font-size:15px}
+.gallery-viewport{overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:20px}
+.track{display:flex;gap:clamp(14px,2vw,28px);width:max-content;padding-inline:clamp(20px,4vw,48px)}
+.card{scroll-snap-align:start;width:clamp(240px,62vw,400px);flex:none}
+.card:nth-child(even){margin-top:clamp(28px,5vw,64px)}
+.card .ph{overflow:hidden;border-radius:18px;aspect-ratio:3/4}
+.card:nth-child(3n) .ph{aspect-ratio:4/5}
+.card .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.card p{display:flex;justify-content:space-between;margin-top:12px;font-size:15px;color:var(--muted)}
+.card p b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink)}
+html.motion .gallery{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:0}
+html.motion .gallery-viewport{overflow:visible;scroll-snap-type:none}
+html.motion .card .ph img{will-change:transform}
+
+/* prices */
+.prices-grid{display:grid;gap:36px}
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:6px 18px;align-items:baseline;padding-block:22px;border-bottom:1px solid var(--line);transition:padding .35s var(--ease)}
+.row:hover{padding-inline-start:10px}
+.row .n{font-family:var(--serif);color:var(--rose);font-size:18px}
+.row b{font-weight:600;font-size:21px}
+.row small{grid-column:2;color:var(--muted);font-size:15px;margin-top:-6px}
+.row .p{font-family:var(--serif);font-size:clamp(30px,3.6vw,42px);line-height:1;grid-row:1 / span 2;grid-column:3;align-self:center}
+.side-img{border-radius:999px 999px 20px 20px;overflow:hidden;aspect-ratio:3/4;max-width:340px}
+.side-img img{width:100%;height:100%;object-fit:cover}
+
+/* numbers */
+.nums{display:grid;gap:34px}
+.nums div{border-top:1px solid var(--rose);padding-top:16px}
+.nums strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(84px,11vw,140px);line-height:.9}
+.nums b{display:block;font-size:20px;margin-top:10px}
+.nums p{color:var(--muted);font-size:16px}
+
+/* quote */
+blockquote{font-family:var(--serif);font-size:clamp(34px,5.2vw,64px);line-height:1.2;max-width:22ch}
+blockquote+p{color:var(--muted);margin-top:18px;font-size:16px}
+
+/* visit */
+.visit{background:var(--soft);border-radius:clamp(24px,4vw,40px);padding:clamp(32px,5vw,64px);display:grid;gap:28px}
+.visit table{border-collapse:collapse;width:100%;font-size:18px}
+.visit td{padding:10px 0;border-bottom:1px solid var(--line)} .visit td:last-child{text-align:end;direction:ltr}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{padding:12px 22px;border:1px solid var(--ink);border-radius:999px;font-weight:600;font-size:16px;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+footer{color:var(--muted);font-size:13px;padding-block:36px 120px}
+
+/* sticky cta */
+.cta{position:fixed;inset-inline:0;bottom:0;z-index:20;padding:12px 16px 16px;transition:transform .6s var(--ease)}
+.cta a{display:flex;justify-content:center;align-items:center;gap:10px;max-width:480px;margin-inline:auto;background:var(--ink);color:var(--bg);font-weight:700;font-size:18px;padding:16px;border-radius:999px;box-shadow:0 18px 40px -16px rgba(43,27,34,.6)}
+.cta a i{width:8px;height:8px;border-radius:50%;background:#7bd88f;box-shadow:0 0 0 4px rgba(123,216,143,.25)}
+html.js .cta:not(.on){transform:translateY(140%)}
+
+@media(min-width:860px){
+  .hero-img{aspect-ratio:16/9;clip-path:inset(0% 22% 0% 22% round 999px 999px 24px 24px)}
+  .badge{width:150px;height:150px;top:-60px;inset-inline-start:14%}
+  .shades-grid{grid-template-columns:1.1fr .9fr;gap:64px}
+  .swatches{grid-template-columns:repeat(6,1fr)}
+  .prices-grid{grid-template-columns:1fr 1.5fr;gap:80px;align-items:start}
+  .nums{grid-template-columns:repeat(3,1fr)}
+  .visit{grid-template-columns:1fr 1fr;align-items:end}
+}
+@media(prefers-reduced-motion:reduce){
+  .badge svg,.marquee-track{animation:none}
+  *{transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
 <div class="demo">אתר לדוגמה של Neon. העסק והתוכן להמחשה בלבד.</div>
+
 <div class="wrap">
-  <nav><b>נוֹגָה</b><span>סטודיו ביתי · חולון</span></nav>
+  <nav><span class="logo">נוֹגָה</span><span>סטודיו ביתי · חולון</span><a class="book" href="https://wa.me/972500000000">לקביעת תור</a></nav>
+
   <header class="hero">
-    <div>
-      <h1>ציפורניים שמחזיקות שלושה שבועות.</h1>
-      <p>לק ג׳ל, בנייה ועיצוב בסטודיו שקט, לקוחה אחת בכל פעם.</p>
-      <a class="pill" href="https://wa.me/972500000000">לקביעת תור</a>
+    <h1 class="split">ציפורניים<br>שמחזיקות <span class="soft">שלושה</span><br>שבועות.</h1>
+    <div class="hero-row">
+      <p>לק ג׳ל, בנייה ועיצוב בסטודיו שקט. לקוחה אחת בכל פעם, קפה על חשבון הבית.</p>
+      <a class="pill" href="https://wa.me/972500000000">לקביעת תור בוואטסאפ
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
     </div>
-    <div class="arch"><img src="img/hero.jpg" alt="ציפורניים בלק ורוד עדין"></div>
+    <div class="hero-media">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="c" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+          <text direction="ltr"><textPath href="#c">NOGA STUDIO · HOLON · NAILS ·</textPath></text></svg>
+        <i></i>
+      </div>
+      <div class="hero-img"><img class="grade" src="img/pearls.jpg" alt="יד עם מניקור בגוון בז׳ ופנינים" width="1400" height="2100"></div>
+    </div>
   </header>
+</div>
 
-  <section>
-    <h2>טיפולים ומחירים</h2>
-    <div class="price">
-      <div><p><b>לק ג׳ל</b><small>כולל הכנה וטיפוח קוטיקולה</small></p><span>120 ₪</span></div>
-      <div><p><b>בנייה בג׳ל</b><small>כולל עיצוב בסיסי</small></p><span>220 ₪</span></div>
-      <div><p><b>מילוי</b><small>עד 4 שבועות מהבנייה</small></p><span>170 ₪</span></div>
-      <div><p><b>פדיקור</b><small>כולל לק ג׳ל</small></p><span>150 ₪</span></div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>לק ג׳ל</span><span>בנייה בג׳ל</span><span>מילוי</span><span>פרנץ׳ עדין</span><span>פדיקור</span><span>עיצוב בעבודת יד</span>
+  <span>לק ג׳ל</span><span>בנייה בג׳ל</span><span>מילוי</span><span>פרנץ׳ עדין</span><span>פדיקור</span><span>עיצוב בעבודת יד</span>
+</div></div>
+
+<section class="shades" id="shades">
+  <div class="wrap shades-grid">
+    <svg class="tips" viewBox="0 0 420 260" role="img" aria-label="חמש ציפורניים בגוון שנבחר">
+      <defs>
+        <path id="nail" d="M30 0C48 0 60 34 60 70V146C60 160 52 168 40 168H20C8 168 0 160 0 146V70C0 34 12 0 30 0Z"/>
+        <linearGradient id="gloss" x1="0" x2="1"><stop offset=".08" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff" stop-opacity=".55"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="depth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+      </defs>
+      <g transform="translate(18 72) rotate(-10 30 84) scale(.82)"><use href="#nail" class="nail"/><use href="#nail" fill="url(#depth)"/><use href="#nail" fill="url(#gloss)"/></g>
+      <g transform="translate(96 34) rotate(-5 30 84) scale(.95)"><use href="#nail" class="nail"/><use href="#nail" fill="url(#depth)"/><use href="#nail" fill="url(#gloss)"/></g>
+      <g transform="translate(180 20)"><use href="#nail" class="nail"/><use href="#nail" fill="url(#depth)"/><use href="#nail" fill="url(#gloss)"/></g>
+      <g transform="translate(264 34) rotate(5 30 84) scale(.95)"><use href="#nail" class="nail"/><use href="#nail" fill="url(#depth)"/><use href="#nail" fill="url(#gloss)"/></g>
+      <g transform="translate(350 76) rotate(10 30 84) scale(.78)"><use href="#nail" class="nail"/><use href="#nail" fill="url(#depth)"/><use href="#nail" fill="url(#gloss)"/></g>
+    </svg>
+    <div class="shades-text">
+      <h2>איזה גוון<br>הפעם?</h2>
+      <p class="lede">יותר מ-120 גוונים בסטודיו. תבחרי כאן מה בא לך, ותשלחי לי עם הבקשה לתור.</p>
+      <p class="shade-name" aria-live="polite">נוד קרמל</p>
+      <div class="swatches" role="group" aria-label="בחירת גוון">
+        <button style="--c:#ecc9c3" data-name="חלבי ורוד" aria-pressed="false"><i></i>חלבי ורוד</button>
+        <button style="--c:#c4917a" data-name="נוד קרמל" aria-pressed="true"><i></i>נוד קרמל</button>
+        <button style="--c:#b3132c" data-name="אדום דובדבן" aria-pressed="false"><i></i>אדום דובדבן</button>
+        <button style="--c:#5c1626" data-name="בורדו יין" aria-pressed="false"><i></i>בורדו יין</button>
+        <button style="--c:#6b4a3a" data-name="מוקה" aria-pressed="false"><i></i>מוקה</button>
+        <button style="--c:#5d6442" data-name="זית עמוק" aria-pressed="false"><i></i>זית עמוק</button>
+      </div>
+      <a class="pill" id="shadeLink" href="https://wa.me/972500000000?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%95%D7%A8%20%D7%91%D7%92%D7%95%D7%95%D7%9F%20%D7%A0%D7%95%D7%93%20%D7%A7%D7%A8%D7%9E%D7%9C">לתור בגוון הזה</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <div class="strip">
-      <img src="img/g1.jpg" alt="עיצוב ציפורניים עדין" loading="lazy">
-      <img src="img/g2.jpg" alt="ציפורניים בגימור טבעי" loading="lazy">
-      <img src="img/g3.jpg" alt="טיפול מניקור בסטודיו" loading="lazy">
+<section class="gallery" aria-label="עבודות מהסטודיו">
+  <div class="wrap gallery-head">
+    <h2>מהשבוע<br>בסטודיו</h2>
+    <small>גוללים, והעבודות זזות ←</small>
+  </div>
+  <div class="gallery-viewport">
+    <div class="track">
+      <figure class="card"><div class="ph"><img class="grade" src="img/hero.jpg" alt="לק ג׳ל ורוד עדין" loading="lazy"></div><p><b>ורוד חלבי</b><span>01</span></p></figure>
+      <figure class="card"><div class="ph"><img class="grade" src="img/gold.jpg" alt="בנייה בגוון נוד עם עיטור זהב" loading="lazy"></div><p><b>נוד וזהב</b><span>02</span></p></figure>
+      <figure class="card"><div class="ph"><img class="grade" src="img/g1.jpg" alt="עיצוב ציפורניים עדין" loading="lazy"></div><p><b>עיצוב בעבודת יד</b><span>03</span></p></figure>
+      <figure class="card"><div class="ph"><img class="grade" src="img/brush.jpg" alt="ציור על ציפורן במכחול דק" loading="lazy"></div><p><b>פרנץ׳ במכחול</b><span>04</span></p></figure>
+      <figure class="card"><div class="ph"><img class="grade" src="img/g2.jpg" alt="ציפורניים בגימור טבעי" loading="lazy"></div><p><b>גימור טבעי</b><span>05</span></p></figure>
+      <figure class="card"><div class="ph"><img class="grade" src="img/g3.jpg" alt="טיפול מניקור בסטודיו" loading="lazy"></div><p><b>טיפוח קוטיקולה</b><span>06</span></p></figure>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="promise">
-    <div><b>לקוחה אחת בכל פעם</b><p>בלי רעש ובלי לחץ. הזמן שלך.</p></div>
-    <div><b>סטריליזציה מלאה</b><p>כלים מעוקרים בכל טיפול, קבצים חד פעמיים.</p></div>
-    <div><b>אחריות לשבוע</b><p>משהו נשבר? מתקנת בלי עלות.</p></div>
-  </section>
+<section class="wrap prices-grid" id="prices">
+  <div>
+    <h2>טיפולים<br>ומחירים</h2>
+    <p class="lede">בלי הפתעות בקופה. המחיר כולל הכנה, טיפוח וקפה.</p>
+  </div>
+  <div class="rows">
+    <div class="row"><span class="n">01</span><b>לק ג׳ל</b><span class="p">120 ₪</span><small>כולל הכנה וטיפוח קוטיקולה</small></div>
+    <div class="row"><span class="n">02</span><b>בנייה בג׳ל</b><span class="p">220 ₪</span><small>כולל עיצוב בסיסי</small></div>
+    <div class="row"><span class="n">03</span><b>מילוי</b><span class="p">170 ₪</span><small>עד 4 שבועות מהבנייה</small></div>
+    <div class="row"><span class="n">04</span><b>פדיקור</b><span class="p">150 ₪</span><small>כולל לק ג׳ל</small></div>
+    <div class="row"><span class="n">05</span><b>עיצוב</b><span class="p">10 ₪</span><small>לכל ציפורן · פרנץ׳, זהב, ציור ידני</small></div>
+  </div>
+</section>
 
-  <section>
-    <blockquote>"הלק מחזיק לי שלושה שבועות בלי סדק, ונגה תמיד יודעת בדיוק מה מתאים לי."</blockquote>
-    <p>שירן, לקוחה כבר שנתיים</p>
-  </section>
+<section class="wrap">
+  <div class="nums">
+    <div><strong data-count="21">21</strong><b>ימים שהלק מחזיק</b><p>בממוצע, אצל הלקוחות הקבועות.</p></div>
+    <div><strong data-count="1">1</strong><b>לקוחה בכל פעם</b><p>בלי רעש ובלי לחץ. הזמן שלך.</p></div>
+    <div><strong data-count="7">7</strong><b>ימי אחריות</b><p>משהו נשבר? מתקנת בלי עלות.</p></div>
+  </div>
+</section>
 
-  <section class="visit">
+<section class="wrap">
+  <blockquote class="words">"הלק מחזיק לי שלושה שבועות בלי סדק, ונגה תמיד יודעת בדיוק מה מתאים לי."</blockquote>
+  <p>שירן, לקוחה כבר שנתיים</p>
+</section>
+
+<div class="wrap">
+  <section class="visit" id="visit">
     <div>
       <h2>מתי ואיפה</h2>
-      <p>סוקולוב 20, חולון<br><span style="color:var(--muted);font-size:15px">הכתובת המדויקת נשלחת עם אישור התור</span></p>
+      <p style="margin-top:12px">סוקולוב 20, חולון<br><span style="color:var(--muted);font-size:15px">הכתובת המדויקת נשלחת עם אישור התור</span></p>
     </div>
     <div>
       <table><tr><td>ראשון–חמישי</td><td>10:00–19:00</td></tr><tr><td>שישי</td><td>09:00–13:00</td></tr></table>
-      <div class="btns" style="margin-top:16px"><a class="btn" href="https://waze.com/ul?q=%D7%A1%D7%95%D7%A7%D7%95%D7%9C%D7%95%D7%91%2020%20%D7%97%D7%95%D7%9C%D7%95%D7%9F">ניווט בוויז</a><a class="btn" href="tel:+972500000000">חיוג</a></div>
+      <div class="btns"><a class="btn" href="https://waze.com/ul?q=%D7%A1%D7%95%D7%A7%D7%95%D7%9C%D7%95%D7%91%2020%20%D7%97%D7%95%D7%9C%D7%95%D7%9F">ניווט בוויז</a><a class="btn" href="tel:+972500000000">חיוג</a></div>
     </div>
   </section>
   <footer>© סטודיו נוגה · נבנה ב-<a href="../../index.html" style="text-decoration:underline">Neon</a></footer>
 </div>
-<div class="cta"><a href="https://wa.me/972500000000">קביעת תור בוואטסאפ</a></div>
+
+<div class="cta"><a href="https://wa.me/972500000000"><i></i>יש תורים השבוע · וואטסאפ</a></div>
+
+<script>document.documentElement.classList.add('js')</script>
+<script src="../../assets/js/gsap.min.js" defer></script>
+<script src="../../assets/js/ScrollTrigger.min.js" defer></script>
+<script src="../../assets/js/SplitText.min.js" defer></script>
+<script>
+// shade picker (works with or without motion)
+(function(){
+  var tips=document.querySelector('.tips'),name=document.querySelector('.shade-name'),link=document.getElementById('shadeLink');
+  var btns=document.querySelectorAll('.swatches button');
+  function pick(b){
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    tips.style.setProperty('--shade',b.style.getPropertyValue('--c'));
+    name.textContent=b.dataset.name;
+    link.href='https://wa.me/972500000000?text='+encodeURIComponent('היי, אשמח לתור בגוון '+b.dataset.name);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){pick(b)})});
+})();
+
+window.addEventListener('DOMContentLoaded',function(){
+  if(!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger,SplitText);
+  var cta=document.querySelector('.cta');
+  ScrollTrigger.create({trigger:'.hero-media',start:'center center',onEnter:function(){cta.classList.add('on')},onLeaveBack:function(){cta.classList.remove('on')}});
+
+  var mm=gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)',function(){
+    document.documentElement.classList.add('motion');
+
+    // 1. headline rises line by line
+    document.fonts.ready.then(function(){
+      SplitText.create('.split',{type:'lines',mask:'lines',autoSplit:true,onSplit:function(s){
+        return gsap.from(s.lines,{yPercent:105,duration:1.2,ease:'power4.out',stagger:.1,delay:.1});
+      }});
+      gsap.from('.hero-row > *',{y:16,opacity:0,duration:.9,ease:'power3.out',stagger:.08,delay:.5});
+    });
+
+    // 2. arch opens into a full-width photo as you scroll
+    var wide=matchMedia('(min-width:860px)').matches;
+    gsap.fromTo('.hero-img',
+      {clipPath:'inset(0% '+(wide?22:7)+'% 0% '+(wide?22:7)+'% round 999px 999px 24px 24px)'},
+      {clipPath:'inset(0% 0% 0% 0% round 28px 28px 28px 28px)',ease:'none',
+       scrollTrigger:{trigger:'.hero-media',start:0,end:'bottom 70%',scrub:.6}});
+    gsap.fromTo('.hero-img img',{scale:1.18},{scale:1,ease:'none',scrollTrigger:{trigger:'.hero-media',start:'top bottom',end:'bottom top',scrub:true}});
+
+    // 3. nails rise in one after another
+    gsap.from('.tips g',{y:60,opacity:0,duration:1,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:'.tips',start:'top 80%',once:true}});
+
+    // 4. pinned horizontal gallery
+    var track=document.querySelector('.track');
+    function dist(){return Math.max(0,track.scrollWidth-window.innerWidth)}
+    var tl=gsap.to(track,{x:dist,ease:'none',scrollTrigger:{trigger:'.gallery',pin:true,start:'top top',end:function(){return '+='+dist()},scrub:.6,invalidateOnRefresh:true}});
+    gsap.utils.toArray('.card .ph img').forEach(function(img){
+      gsap.fromTo(img,{xPercent:-6},{xPercent:6,ease:'none',scrollTrigger:{trigger:img.parentNode,containerAnimation:tl,start:'right left',end:'left right',scrub:true}});
+    });
+
+    // 5. price rows
+    gsap.from('.row',{y:24,opacity:0,duration:.8,ease:'power3.out',stagger:.07,scrollTrigger:{trigger:'.rows',start:'top 80%',once:true}});
+
+    // 6. numbers count up
+    gsap.utils.toArray('[data-count]').forEach(function(el){
+      var o={v:0},end=+el.dataset.count;
+      gsap.to(o,{v:end,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 85%',once:true},onUpdate:function(){el.textContent=Math.round(o.v)}});
+    });
+
+    // 7. quote lights up word by word
+    SplitText.create('.words',{type:'words',onSplit:function(s){
+      return gsap.fromTo(s.words,{opacity:.16},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.words',start:'top 80%',end:'bottom 45%',scrub:true}});
+    }});
+
+    window.addEventListener('load',function(){ScrollTrigger.refresh()});
+  });
+});
+</script>
 </body>
 </html>
