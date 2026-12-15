@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MILA · סטודיו לציפורניים</title>
+<meta name="description" content="לק ג׳ל, בנייה ועיצוב ציפורניים בעבודת יד. קביעת תור אונליין.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f3eee6;--paper:#faf7f2;--ink:#1d1b1a;--muted:#6f6863;--line:#d9d1c6;
+  --polish:#8f1424;--serif:"Frank Ruhl Libre",Georgia,serif;--sans:Heebo,system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.7;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+.demo{background:var(--ink);color:var(--paper);font-size:13px;text-align:center;padding:6px 14px;position:relative;z-index:30}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,4vw,44px)}
+.logo{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:.16em;direction:ltr}
+.logo small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.3em;font-weight:400;color:var(--muted);margin-top:-2px}
+.top nav{display:none;gap:28px;font-size:15px}
+.top nav a{position:relative}
+.top nav a::after{content:"";position:absolute;inset-inline:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+.top nav a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:12px 24px;border-radius:999px;font-weight:500;font-size:15px;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* layout: content + sticky nail stage */
+.layout{display:grid;grid-template-columns:1fr}
+.content{min-width:0}
+.pad{padding-inline:clamp(18px,5vw,64px)}
+section{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(50px,8.4vw,118px)}
+h2{font-size:clamp(40px,5.6vw,76px)}
+.lede{color:var(--muted);max-width:40ch;margin-top:18px;font-size:18px}
+
+/* stage */
+.stage{position:fixed;z-index:15;inset-inline-end:12px;bottom:86px;width:86px;height:132px;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(29,27,26,.55);transition:opacity .5s,transform .5s var(--ease)}
+html.js .stage:not(.on){opacity:0;transform:translateY(20px);pointer-events:none}
+.bgs,.bgs i{position:absolute;inset:0}
+.bgs i:nth-child(1){background:radial-gradient(circle at 50% 42%,#fbf6f0,#efe5da 70%)}
+.bgs i:nth-child(2){background:radial-gradient(circle at 50% 42%,#fbf3f1,#eedad5 70%)}
+.bgs i:nth-child(3){background:radial-gradient(circle at 50% 42%,#f5e4e1,#d9b8b3 75%)}
+.bgs i:nth-child(4){background:radial-gradient(circle at 50% 42%,#f1eff7,#d6d2e3 75%)}
+.bgs i:nth-child(5){background:radial-gradient(circle at 50% 42%,#faf6ef,#eadfcf 72%)}
+.nail-svg{position:absolute;inset:6% 0 0;width:100%;height:94%;overflow:visible}
+.stage-label{display:none}
+.polish-fill{fill:var(--polish);transition:fill .6s var(--ease)}
+
+/* hero */
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero h1 .it{font-style:italic;font-weight:300}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-photos{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:clamp(36px,6vw,64px);align-items:end}
+.hero-photos figure{overflow:hidden;border-radius:4px}
+.hero-photos figure:first-child{aspect-ratio:4/5}
+.hero-photos figure:last-child{aspect-ratio:3/4;margin-bottom:-28px}
+.hero-photos img{width:100%;height:100%;object-fit:cover}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:56px;font-size:14px;color:var(--muted)}
+.facts b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink);margin-inline-end:6px}
+
+/* menu */
+.menu{margin-top:40px;border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .35s var(--ease),background .35s}
+.row:hover{padding-inline:12px;background:var(--cream)}
+.row h3{font-size:clamp(26px,3vw,34px)}
+.row .price{font-family:var(--serif);font-size:clamp(26px,3vw,34px);direction:ltr;text-align:end}
+.row p{color:var(--muted);font-size:15px}
+.row .dur{font-size:14px;color:var(--muted);text-align:end}
+
+/* gallery */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:40px}
+.grid figure{overflow:hidden;border-radius:4px;aspect-ratio:3/4;position:relative}
+.grid figure:nth-child(1){grid-column:span 2;aspect-ratio:4/3}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.grid figure:hover img{transform:scale(1.05)}
+.shades{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.shades span{font-size:15px;color:var(--muted);margin-inline-end:6px}
+.chip{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:14px;background:var(--paper);transition:border-color .2s}
+.chip i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 -3px 5px rgba(0,0,0,.25),inset 0 2px 3px rgba(255,255,255,.4)}
+.chip[aria-pressed=true]{border-color:var(--ink);font-weight:500}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* care */
+.care-list{display:grid;gap:0;margin-top:44px;border-top:1px solid var(--ink)}
+.care-list div{display:grid;grid-template-columns:56px 1fr;gap:4px 10px;padding:24px 0;border-bottom:1px solid var(--line)}
+.care-list em{font-family:var(--serif);font-style:normal;font-size:20px;color:var(--muted);grid-row:span 2}
+.care-list b{font-weight:500;font-size:19px}
+.care-list p{color:var(--muted);font-size:16px}
+
+/* reviews */
+.quotes{display:grid;gap:44px;margin-top:40px}
+blockquote{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);line-height:1.3;max-width:24ch}
+blockquote+p{margin-top:12px;font-size:14px;color:var(--muted)}
+
+/* booking */
+.book{background:var(--cream)}
+.steps{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.step h3{font-family:var(--sans);font-weight:500;font-size:15px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline}
+.step h3 em{font-family:var(--serif);font-style:normal;font-size:20px;color:var(--muted);font-weight:400}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{all:unset;cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.3;text-align:center;transition:background .2s,color .2s,border-color .2s}
+.opt small{display:block;font-size:12px;color:var(--muted)}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.opt[aria-pressed=true] small{color:#cfc8c0}
+.opt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dates{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.dates .opt{min-width:64px}
+.field{width:100%;max-width:360px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px}
+.summary{margin-top:6px;padding:18px 20px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font-size:16px;min-height:60px}
+.send{margin-top:16px;width:100%;max-width:420px;padding:16px}
+.send[aria-disabled=true]{opacity:.35;pointer-events:none}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* faq + footer */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-of-type{border-top:1px solid var(--ink);margin-top:36px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-family:var(--serif);font-size:clamp(22px,2.6vw,28px)}
+summary::after{content:"+";font-family:var(--sans);font-weight:300}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;max-width:56ch}
+footer{padding-block:56px 140px;display:grid;gap:28px;font-size:15px}
+footer h2{font-size:clamp(34px,4vw,52px)}
+footer table{border-collapse:collapse;width:100%;max-width:420px}
+footer td{padding:8px 0;border-bottom:1px solid var(--line)} footer td:last-child{text-align:end}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.credit{font-size:12px;color:var(--muted)}
+
+/* mobile booking bar */
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:16;padding:12px 14px 14px;background:linear-gradient(transparent,var(--paper) 35%)}
+.bar a{display:flex;max-width:460px;margin-inline:auto;justify-content:center;padding:15px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:500;font-size:17px}
+
+@media(min-width:960px){
+  .top nav{display:flex}
+  .layout{grid-template-columns:1fr 40%}
+  .stage{position:sticky;inset:auto;top:0;height:100vh;height:100svh;width:auto;border-radius:0;box-shadow:none;grid-column:2;grid-row:1;align-self:start}
+  html.js .stage:not(.on){opacity:1;transform:none}
+  .content{grid-column:1;grid-row:1}
+  .nail-svg{inset:12% 10% 14%;width:80%;height:74%}
+  .stage-label{display:flex;position:absolute;inset-inline:32px;bottom:28px;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted)}
+  .stage-label b{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--ink)}
+  .dots{display:flex;gap:6px}
+  .dots i{width:22px;height:2px;background:rgba(29,27,26,.18)}
+  .dots i.on{background:var(--ink)}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .grid figure:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .quotes{grid-template-columns:1fr 1fr}
+  footer{grid-template-columns:1.2fr 1fr}
+  .bar{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo">אתר לדוגמה של Neon. העסק והתוכן להמחשה בלבד.</div>
+
+<header class="top"><div class="top-in">
+  <a class="logo" href="#top">MILA<small>NAIL STUDIO</small></a>
+  <nav><a href="#menu">טיפולים</a><a href="#work">עבודות</a><a href="#care">הסטודיו</a><a href="#faq">שאלות</a></nav>
+  <a class="btn" href="#book">לקביעת תור</a>
+</div></header>
+
+<div class="layout" id="top">
+  <!-- the nail that travels through the page -->
+  <aside class="stage" aria-hidden="true">
+    <div class="bgs"><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="nail-svg" viewBox="0 0 300 540" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="skin" x1="0" x2="1"><stop offset="0" stop-color="#d9a98f"/><stop offset=".45" stop-color="#ecc5ae"/><stop offset="1" stop-color="#cf9c82"/></linearGradient>
+        <linearGradient id="depth" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+        <linearGradient id="streak" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="fshade" x1="0" x2="1"><stop offset="0" stop-color="#7a4a38" stop-opacity=".35"/><stop offset=".22" stop-color="#7a4a38" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".12"/><stop offset=".86" stop-color="#7a4a38" stop-opacity="0"/><stop offset="1" stop-color="#7a4a38" stop-opacity=".4"/></linearGradient>
+        <linearGradient id="ftip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9c8" stop-opacity=".6"/><stop offset=".3" stop-color="#f6d9c8" stop-opacity="0"/></linearGradient>
+        <radialGradient id="cure"><stop offset="0" stop-color="#b9a4ff" stop-opacity=".85"/><stop offset="1" stop-color="#b9a4ff" stop-opacity="0"/></radialGradient>
+        <path id="nailPath" d="M150 34C186 34 212 84 212 142V214C212 238 193 252 171 252H129C107 252 88 238 88 214V142C88 84 114 34 150 34Z"/>
+        <clipPath id="nailClip"><use href="#nailPath"/></clipPath>
+      </defs>
+      <circle class="cure-glow" cx="150" cy="150" r="150" fill="url(#cure)" opacity="0"/>
+      <g class="hand">
+        <ellipse cx="150" cy="540" rx="120" ry="18" fill="#000" opacity=".08"/>
+        <path d="M54 540V196C54 124 98 94 150 94C202 94 246 124 246 196V540Z" fill="url(#skin)"/>
+        <path d="M54 540V196C54 124 98 94 150 94C202 94 246 124 246 196V540Z" fill="url(#fshade)"/>
+        <path d="M54 540V196C54 124 98 94 150 94C202 94 246 124 246 196V540Z" fill="url(#ftip)"/>
+        <path d="M96 392Q150 404 204 392M104 410Q150 420 196 410" stroke="#b98670" stroke-width="2" fill="none" opacity=".45"/>
+        <path d="M84 262Q150 282 216 262" stroke="#c48f76" stroke-width="3" fill="none" opacity=".5"/>
+        <g clip-path="url(#nailClip)">
+          <rect x="80" y="30" width="140" height="230" fill="#f2d3c8"/>
+          <path d="M80 30H220V96Q150 82 80 96Z" fill="#fbf2ec" opacity=".95"/>
+          <ellipse cx="150" cy="250" rx="44" ry="22" fill="#fff" opacity=".35"/>
+          <rect class="base-layer" x="80" y="30" width="140" height="230" fill="#fff6f1" opacity=".6"/>
+          <rect class="color-layer polish-fill" x="80" y="30" width="140" height="230"/>
+          <rect class="color-depth" x="80" y="30" width="140" height="230" fill="url(#depth)" opacity="0"/>
+          <g class="art" opacity="0"><circle cx="150" cy="226" r="4.5" fill="#d8b56a"/><circle cx="134" cy="232" r="3" fill="#d8b56a"/><circle cx="166" cy="232" r="3" fill="#d8b56a"/></g>
+          <path class="hl" d="M112 70C104 110 104 170 110 222" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity="0"/>
+          <rect class="streak" x="-40" y="20" width="60" height="260" fill="url(#streak)" transform="rotate(14 150 140)" opacity="0"/>
+        </g>
+        <use href="#nailPath" fill="none" stroke="#b07f6b" stroke-width="1.2" opacity=".5"/>
+        <path d="M84 150C84 190 84 226 92 246M216 150C216 190 216 226 208 246" stroke="#e7b9a2" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/>
+      </g>
+      <g transform="translate(150 252)">
+        <g class="brush brush-base" opacity="0">
+          <g transform="rotate(-18)">
+            <path d="M-9 -2C-9 -26 -6 -42 0 -44C6 -42 9 -26 9 -2Z" fill="#f6ece6" stroke="#d9c6bb"/>
+            <rect x="-11" y="-74" width="22" height="32" rx="3" fill="#c9a96b"/>
+            <rect x="-13" y="-250" width="26" height="180" rx="13" fill="#1d1b1a"/>
+          </g>
+        </g>
+        <g class="brush brush-color" opacity="0">
+          <g transform="rotate(-18)">
+            <path class="polish-fill" d="M-9 -2C-9 -26 -6 -42 0 -44C6 -42 9 -26 9 -2Z"/>
+            <rect x="-11" y="-74" width="22" height="32" rx="3" fill="#c9a96b"/>
+            <rect x="-13" y="-250" width="26" height="180" rx="13" fill="#1d1b1a"/>
+          </g>
+        </g>
+      </g>
+      <g class="sparkle" transform="translate(214 58)" opacity="0"><path d="M0-22L5-5 22 0 5 5 0 22-5 5-22 0-5-5Z" fill="#fff"/></g>
+    </svg>
+    <div class="stage-label"><span><b class="stage-name">הכנה</b> · <span class="stage-num">01</span>/05</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+  </aside>
+
+  <main class="content">
+    <section class="hero pad" data-stage="0">
+      <h1>ציפורניים<br>שמרגישות<br>כמו <span class="it">תכשיט.</span></h1>
+      <p class="lede">לק ג׳ל, בנייה ועיצוב בעבודת יד, בסטודיו שקט בתל אביב. לקוחה אחת בכל פעם, בלי למהר.</p>
+      <div class="hero-actions"><a class="btn" href="#book">לקביעת תור</a><a class="btn ghost" href="#menu">לתפריט הטיפולים</a></div>
+      <div class="hero-photos">
+        <figure><img src="../../samples/nails/img/pearls.jpg" alt="מניקור בגוון בז׳ עם פנינים" width="1400" height="2100"></figure>
+        <figure><img src="../../samples/nails/img/gold.jpg" alt="ציפורניים בגוון נוד עם עיטור זהב" width="1400" height="2100"></figure>
+      </div>
+      <div class="facts"><span><b>3</b>שבועות שהלק מחזיק</span><span><b>1</b>לקוחה בכל פעם</span><span><b>7</b>ימי אחריות</span></div>
+    </section>
+
+    <section class="pad" id="menu" data-stage="1">
+      <h2>תפריט הטיפולים</h2>
+      <p class="lede">כל טיפול מתחיל בהכנה יסודית של הציפורן, כי ככה הלק מחזיק.</p>
+      <div class="menu">
+        <div class="row" data-service="לק ג׳ל" data-min="60"><h3>לק ג׳ל</h3><span class="price">₪120</span><p>הכנה, טיפוח קוטיקולה ולק ג׳ל</p><span class="dur">60 דק׳</span></div>
+        <div class="row" data-service="מבנה אנטומי" data-min="75"><h3>מבנה אנטומי</h3><span class="price">₪150</span><p>חיזוק שבונה את הציפורן לפי הצורה שלך</p><span class="dur">75 דק׳</span></div>
+        <div class="row" data-service="בנייה בג׳ל" data-min="90"><h3>בנייה בג׳ל</h3><span class="price">₪220</span><p>אורך וצורה לבחירתך, כולל עיצוב בסיסי</p><span class="dur">90 דק׳</span></div>
+        <div class="row" data-service="מילוי" data-min="75"><h3>מילוי</h3><span class="price">₪170</span><p>עד 4 שבועות מהבנייה</p><span class="dur">75 דק׳</span></div>
+        <div class="row" data-service="פדיקור + לק ג׳ל" data-min="60"><h3>פדיקור + לק ג׳ל</h3><span class="price">₪160</span><p>טיפוח כף הרגל ולק שמחזיק</p><span class="dur">60 דק׳</span></div>
+      </div>
+    </section>
+
+    <section class="pad" id="work" data-stage="2">
+      <h2>מהשבוע בסטודיו</h2>
+      <div class="grid">
+        <figure><img src="../../samples/nails/img/hero.jpg" alt="לק ג׳ל ורוד עדין" loading="lazy"></figure>
+        <figure><img src="../../samples/nails/img/g1.jpg" alt="עיצוב ציפורניים בעבודת יד" loading="lazy"></figure>
+        <figure><img src="../../samples/nails/img/brush.jpg" alt="ציור על ציפורן במכחול" loading="lazy"></figure>
+        <figure><img src="../../samples/nails/img/g2.jpg" alt="ציפורניים בגימור טבעי" loading="lazy"></figure>
+        <figure><img src="../../samples/nails/img/g3.jpg" alt="טיפול מניקור בסטודיו" loading="lazy"></figure>
+        <figure><img src="../../samples/nails/img/gold.jpg" alt="נוד וזהב" loading="lazy"></figure>
+      </div>
+      <div class="shades" role="group" aria-label="בחירת גוון">
+        <span>בחרי גוון ותראי אותו על הציפורן:</span>
+        <button class="chip" style="--c:#8f1424" data-name="דובדבן" aria-pressed="true"><i></i>דובדבן</button>
+        <button class="chip" style="--c:#e2b7a6" data-name="נוד שקוף" aria-pressed="false"><i></i>נוד שקוף</button>
+        <button class="chip" style="--c:#f1e6df" data-name="חלבי" aria-pressed="false"><i></i>חלבי</button>
+        <button class="chip" style="--c:#4a2c25" data-name="שוקולד" aria-pressed="false"><i></i>שוקולד</button>
+        <button class="chip" style="--c:#b9bdc4" data-name="כרום" aria-pressed="false"><i></i>כרום</button>
+      </div>
+    </section>
+
+    <section class="pad" id="care" data-stage="3">
+      <h2>שעה שלמה<br>רק בשבילך.</h2>
+      <div class="care-list">
+        <div><em>01</em><b>כלים מעוקרים בכל טיפול</b><p>עיקור מלא בין לקוחה ללקוחה, וקובץ ופצירה אישיים.</p></div>
+        <div><em>02</em><b>לקוחה אחת בכל פעם</b><p>בלי המתנה ובלי רעש. קפה, מוזיקה טובה וזמן.</p></div>
+        <div><em>03</em><b>אחריות לשבוע</b><p>משהו נסדק? מתקנת בלי עלות.</p></div>
+      </div>
+      <div class="quotes">
+        <div><blockquote>"הלק מחזיק לי שלושה שבועות בלי סדק. אני כבר לא הולכת לאף אחת אחרת."</blockquote><p>שירן, לקוחה קבועה</p></div>
+        <div><blockquote>"הגעתי עם תמונה מפינטרסט ויצאתי עם בדיוק מה שרציתי."</blockquote><p>נועה, לקוחה חדשה</p></div>
+      </div>
+    </section>
+
+    <section class="pad book" id="book" data-stage="4">
+      <h2>קביעת תור</h2>
+      <p class="lede">בוחרים טיפול, יום ושעה, וההודעה נשלחת אליי בוואטסאפ. אאשר תוך כמה שעות.</p>
+      <div class="steps">
+        <div class="step"><h3><em>1</em>איזה טיפול?</h3><div class="opts" id="optService"></div></div>
+        <div class="step"><h3><em>2</em>באיזה יום?</h3><div class="opts dates" id="optDate"></div></div>
+        <div class="step"><h3><em>3</em>באיזו שעה?</h3><div class="opts" id="optTime"></div></div>
+        <div class="step"><h3><em>4</em>איך קוראים לך?</h3><input class="field" id="name" autocomplete="given-name" placeholder="שם פרטי"></div>
+        <div class="step">
+          <div class="summary" id="summary" aria-live="polite">בחרי טיפול, יום ושעה.</div>
+          <a class="btn send" id="send" href="https://wa.me/972500000000" aria-disabled="true">שליחת בקשה בוואטסאפ</a>
+          <p class="note">השעה תאושר סופית בוואטסאפ. אפשר גם פשוט <a href="https://wa.me/972500000000" style="text-decoration:underline">לשלוח הודעה</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pad" id="faq">
+      <h2>שאלות</h2>
+      <details><summary>כמה זמן הלק מחזיק?</summary><p>בדרך כלל שלושה עד ארבעה שבועות, תלוי בקצב הצמיחה ובשמירה. אחרי כל טיפול תקבלי הסבר קצר איך לשמור עליו.</p></details>
+      <details><summary>אפשר להגיע עם תמונה של עיצוב?</summary><p>בטח. שלחי אותה עם בקשת התור ונבדוק יחד מה מתאים לציפורן שלך.</p></details>
+      <details><summary>מה אם צריך לבטל?</summary><p>אפשר לבטל או להזיז עד 24 שעות לפני התור, בהודעה בוואטסאפ.</p></details>
+    </section>
+
+    <footer class="pad">
+      <div><h2>נתראה בסטודיו.</h2><p style="margin-top:12px">דיזנגוף 100, תל אביב<br><span style="color:var(--muted);font-size:14px">הכתובת המדויקת נשלחת עם אישור התור</span></p>
+        <div class="links" style="margin-top:20px"><a class="btn" href="#book">לקביעת תור</a><a class="btn ghost" href="https://waze.com/ul?q=%D7%93%D7%99%D7%96%D7%A0%D7%92%D7%95%D7%A3%20100%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91">ניווט בוויז</a><a class="btn ghost" href="https://instagram.com/">אינסטגרם</a></div></div>
+      <div><table id="hours" data-open="10:00" data-close="19:00" data-fri-close="13:00"><tr><td>ראשון–חמישי</td><td>10:00–19:00</td></tr><tr><td>שישי</td><td>09:00–13:00</td></tr><tr><td>שבת</td><td>סגור</td></tr></table>
+        <p class="credit" style="margin-top:24px">© MILA nail studio · נבנה ב-<a href="../../index.html" style="text-decoration:underline">Neon</a></p></div>
+    </footer>
+  </main>
+</div>
+
+<div class="bar"><a href="#book">לקביעת תור</a></div>
+
+<script>document.documentElement.classList.add('js')</script>
+<script src="../../assets/js/gsap.min.js" defer></script>
+<script src="../../assets/js/ScrollTrigger.min.js" defer></script>
+<script>
+(function(){
+  var WA='972500000000';
+  var stage=document.querySelector('.stage');
+  // shade picker -> nail colour + booking message
+  var shade='דובדבן';
+  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+    document.documentElement.style.setProperty('--polish',c.style.getPropertyValue('--c'));
+    shade=c.dataset.name;update();
+  })});
+
+  // booking
+  var st={s:null,d:null,t:null};
+  var oS=document.getElementById('optService'),oD=document.getElementById('optDate'),oT=document.getElementById('optTime');
+  function opt(parent,label,sub,val,key){
+    var b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed','false');
+    b.innerHTML=label+(sub?'<small>'+sub+'</small>':'');
+    b.addEventListener('click',function(){parent.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===b)});st[key]=val;if(key==='d')times();update()});
+    parent.appendChild(b);return b;
+  }
+  document.querySelectorAll('.row[data-service]').forEach(function(r){
+    opt(oS,r.dataset.service,r.querySelector('.price').textContent+' · '+r.dataset.min+' דק׳',r.dataset.service,'s');
+  });
+  var days=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],short=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+  var now=new Date();
+  for(var i=1,n=0;n<12&&i<20;i++){
+    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(d.getDay()===6)continue;n++;
+    opt(oD,short[d.getDay()],d.getDate()+'.'+(d.getMonth()+1),{day:days[d.getDay()],date:d.getDate()+'.'+(d.getMonth()+1),fri:d.getDay()===5},'d');
+  }
+  var H=document.getElementById('hours');
+  function times(){
+    oT.innerHTML='';st.t=null;
+    var open=st.d&&st.d.fri?9:parseInt(H.dataset.open),close=parseInt(st.d&&st.d.fri?H.dataset.friClose:H.dataset.close);
+    for(var h=open;h<close;h++){var t=(h<10?'0':'')+h+':00';opt(oT,t,'',t,'t')}
+  }
+  times();
+  var nameEl=document.getElementById('name'),sum=document.getElementById('summary'),send=document.getElementById('send');
+  nameEl.addEventListener('input',update);
+  function update(){
+    if(!(st.s&&st.d&&st.t)){sum.textContent=(st.s?st.s+(st.d?' · יום '+st.d.day+' '+st.d.date:'')+'. ':'')+'בחרי '+(!st.s?'טיפול, יום ושעה.':!st.d?'יום ושעה.':'שעה.');send.setAttribute('aria-disabled','true');return}
+    var msg='היי, אשמח לקבוע תור ל'+st.s+' ביום '+st.d.day+' '+st.d.date+' בשעה '+st.t+'. גוון: '+shade+'.'+(nameEl.value.trim()?' שמי '+nameEl.value.trim()+'.':'');
+    sum.textContent=st.s+' · יום '+st.d.day+' '+st.d.date+' · '+st.t+' · גוון '+shade;
+    send.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);send.setAttribute('aria-disabled','false');
+  }
+
+  // the polish journey
+  window.addEventListener('DOMContentLoaded',function(){
+    var bgs=document.querySelectorAll('.bgs i'),names=['הכנה','בסיס','צבע','ברק וייבוש','מוכנה'];
+    var nameT=document.querySelector('.stage-name'),numT=document.querySelector('.stage-num'),dots=document.querySelectorAll('.dots i');
+    function label(i){nameT.textContent=names[i];numT.textContent='0'+(i+1);dots.forEach(function(d,k){d.classList.toggle('on',k<=i)})}
+    if(!window.gsap){return}
+    gsap.registerPlugin(ScrollTrigger);
+    var q=function(s){return document.querySelector('.nail-svg '+s)};
+    ScrollTrigger.create({trigger:'.hero',start:'bottom 70%',onEnter:function(){stage.classList.add('on')},onLeaveBack:function(){stage.classList.remove('on')}});
+
+    var mm=gsap.matchMedia();
+    mm.add({motion:'(prefers-reduced-motion: no-preference)',reduce:'(prefers-reduced-motion: reduce)'},function(c){
+      if(c.conditions.reduce){label(4);gsap.set(bgs,{opacity:1});gsap.set([q('.color-depth'),q('.art'),q('.hl')],{opacity:1});return}
+      gsap.set([q('.base-layer'),q('.color-layer')],{scaleY:0,transformOrigin:'50% 100%'});
+      gsap.set([bgs[1],bgs[2],bgs[3],bgs[4]],{opacity:0});
+      gsap.from(q('.hand'),{y:80,opacity:0,duration:1.4,ease:'power3.out',delay:.2});
+      gsap.from('.hero h1',{y:30,opacity:0,duration:1.1,ease:'power3.out'});
+      var common={scrub:.7,start:'top 65%',end:'bottom 65%'};
+      function st_(sel,i,tl){return gsap.timeline({scrollTrigger:Object.assign({trigger:sel,onEnter:function(){label(i)},onEnterBack:function(){label(i)},onLeaveBack:function(){label(i-1)}},common)})}
+      // 2. base coat: brush strokes from cuticle to tip
+      st_('#menu',1).to(bgs[1],{opacity:1,duration:.3},0)
+        .to(q('.brush-base'),{opacity:1,duration:.1},0)
+        .fromTo(q('.brush-base'),{y:0},{y:-205,ease:'none',duration:1},0.05)
+        .to(q('.base-layer'),{scaleY:1,ease:'none',duration:1},0.05)
+        .to(q('.brush-base'),{opacity:0,duration:.15},1.05);
+      // 3. colour
+      st_('#work',2).to(bgs[2],{opacity:1,duration:.3},0)
+        .to(q('.brush-color'),{opacity:1,duration:.1},0)
+        .fromTo(q('.brush-color'),{y:0},{y:-205,ease:'none',duration:1},0.05)
+        .to(q('.color-layer'),{scaleY:1,ease:'none',duration:1},0.05)
+        .to(q('.color-depth'),{opacity:1,duration:.3},.8)
+        .to(q('.brush-color'),{opacity:0,duration:.15},1.05)
+        .to(q('.art'),{opacity:1,duration:.2},1.1);
+      // 4. top coat gloss + LED cure
+      st_('#care',3).to(bgs[3],{opacity:1,duration:.3},0)
+        .to(q('.streak'),{opacity:1,duration:.1},0)
+        .fromTo(q('.streak'),{x:0},{x:280,ease:'none',duration:1},0)
+        .to(q('.hl'),{opacity:.75,duration:.4},.4)
+        .to(q('.cure-glow'),{opacity:1,duration:.4},.3).to(q('.cure-glow'),{opacity:0,duration:.4},.8)
+        .to(q('.streak'),{opacity:0,duration:.1},1);
+      // 5. finished, next to booking
+      st_('#book',4).to(bgs[4],{opacity:1,duration:.4},0)
+        .to(q('.hand'),{rotation:-5,scale:1.04,svgOrigin:'150 400',duration:1,ease:'power2.out'},0)
+        .fromTo(q('.sparkle'),{scale:0,opacity:0,svgOrigin:'214 58'},{scale:1,opacity:1,rotation:45,duration:.5,ease:'back.out(2)'},.4);
+      // quiet reveals
+      gsap.utils.toArray('.row,.care-list div,.grid figure,.quotes > div').forEach(function(el){
+        gsap.from(el,{y:24,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+      });
+    });
+    window.addEventListener('load',function(){ScrollTrigger.refresh()});
+  });
+})();
+</script>
+</body>
+</html>

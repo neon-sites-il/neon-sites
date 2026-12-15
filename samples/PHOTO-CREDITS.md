@@ -16,3 +16,4 @@ Do not sell the photos unaltered or imply the people shown endorse a business.
 - tutor/g2: https://www.pexels.com/photo/teacher-teaching-a-lesson-8617740/
 
 GSAP 3.15.1 (assets/js) is under the GSAP Standard "no charge" license, free for commercial use: https://gsap.com/standard-license
+- templates/nails/img/hand.jpg: https://www.pexels.com/photo/close-up-photo-of-person-s-hand-7298694/
