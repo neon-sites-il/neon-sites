@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MILA · סטודיו לציפורניים</title>
+<meta name="description" content="לק ג׳ל, בנייה ועיצוב ציפורניים בעבודת יד. קביעת תור אונליין.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hand.jpg">
+<style>
+
+:root{
+  --cream:#f3eee6;--paper:#faf7f2;--ink:#1d1b1a;--muted:#6f6863;--line:#d9d1c6;
+  --polish:#7a0f1e;--serif:"Frank Ruhl Libre",Georgia,serif;--sans:Heebo,system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.7;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+.demo{background:var(--ink);color:var(--paper);font-size:13px;text-align:center;padding:6px 14px;position:relative;z-index:30}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,4vw,44px)}
+.logo{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:.16em;direction:ltr}
+.logo small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.3em;font-weight:400;color:var(--muted);margin-top:-2px}
+.top nav{display:none;gap:28px;font-size:15px}
+.top nav a{position:relative}
+.top nav a::after{content:"";position:absolute;inset-inline:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+.top nav a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:12px 24px;border-radius:999px;font-weight:500;font-size:15px;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* layout: content + sticky nail stage */
+.layout{display:grid;grid-template-columns:1fr}
+.content{min-width:0}
+.pad{padding-inline:clamp(18px,5vw,64px)}
+section{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(50px,8.4vw,118px)}
+h2{font-size:clamp(40px,5.6vw,76px)}
+.lede{color:var(--muted);max-width:40ch;margin-top:18px;font-size:18px}
+
+
+/* hero */
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero h1 .it{font-style:italic;font-weight:300}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-photos{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:clamp(36px,6vw,64px);align-items:end}
+.hero-photos figure{overflow:hidden;border-radius:4px}
+.hero-photos figure:first-child{aspect-ratio:4/5}
+.hero-photos figure:last-child{aspect-ratio:3/4;margin-bottom:-28px}
+.hero-photos img{width:100%;height:100%;object-fit:cover}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:56px;font-size:14px;color:var(--muted)}
+.facts b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink);margin-inline-end:6px}
+
+/* menu */
+.menu{margin-top:40px;border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .35s var(--ease),background .35s}
+.row:hover{padding-inline:12px;background:var(--cream)}
+.row h3{font-size:clamp(26px,3vw,34px)}
+.row .price{font-family:var(--serif);font-size:clamp(26px,3vw,34px);direction:ltr;text-align:end}
+.row p{color:var(--muted);font-size:15px}
+.row .dur{font-size:14px;color:var(--muted);text-align:end}
+
+/* gallery */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:40px}
+.grid figure{overflow:hidden;border-radius:4px;aspect-ratio:3/4;position:relative}
+.grid figure:nth-child(1){grid-column:span 2;aspect-ratio:4/3}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.grid figure:hover img{transform:scale(1.05)}
+.shades{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.shades span{font-size:15px;color:var(--muted);margin-inline-end:6px}
+.chip{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:14px;background:var(--paper);transition:border-color .2s}
+.chip i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 -3px 5px rgba(0,0,0,.25),inset 0 2px 3px rgba(255,255,255,.4)}
+.chip[aria-pressed=true]{border-color:var(--ink);font-weight:500}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* care */
+.care-list{display:grid;gap:0;margin-top:44px;border-top:1px solid var(--ink)}
+.care-list div{display:grid;grid-template-columns:56px 1fr;gap:4px 10px;padding:24px 0;border-bottom:1px solid var(--line)}
+.care-list em{font-family:var(--serif);font-style:normal;font-size:20px;color:var(--muted);grid-row:span 2}
+.care-list b{font-weight:500;font-size:19px}
+.care-list p{color:var(--muted);font-size:16px}
+
+/* reviews */
+.quotes{display:grid;gap:44px;margin-top:40px}
+blockquote{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);line-height:1.3;max-width:24ch}
+blockquote+p{margin-top:12px;font-size:14px;color:var(--muted)}
+
+/* booking */
+.book{background:var(--cream)}
+.steps{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.step h3{font-family:var(--sans);font-weight:500;font-size:15px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline}
+.step h3 em{font-family:var(--serif);font-style:normal;font-size:20px;color:var(--muted);font-weight:400}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{all:unset;cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.3;text-align:center;transition:background .2s,color .2s,border-color .2s}
+.opt small{display:block;font-size:12px;color:var(--muted)}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.opt[aria-pressed=true] small{color:#cfc8c0}
+.opt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dates{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.dates .opt{min-width:64px}
+.field{width:100%;max-width:360px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px}
+.summary{margin-top:6px;padding:18px 20px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font-size:16px;min-height:60px}
+.send{margin-top:16px;width:100%;max-width:420px;padding:16px}
+.send[aria-disabled=true]{opacity:.35;pointer-events:none}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* faq + footer */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-of-type{border-top:1px solid var(--ink);margin-top:36px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-family:var(--serif);font-size:clamp(22px,2.6vw,28px)}
+summary::after{content:"+";font-family:var(--sans);font-weight:300}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;max-width:56ch}
+footer{padding-block:56px 140px;display:grid;gap:28px;font-size:15px}
+footer h2{font-size:clamp(34px,4vw,52px)}
+footer table{border-collapse:collapse;width:100%;max-width:420px}
+footer td{padding:8px 0;border-bottom:1px solid var(--line)} footer td:last-child{text-align:end}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.credit{font-size:12px;color:var(--muted)}
+
+/* mobile booking bar */
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:16;padding:12px 14px 14px;background:linear-gradient(transparent,var(--paper) 35%)}
+.bar a{display:flex;max-width:460px;margin-inline:auto;justify-content:center;padding:15px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:500;font-size:17px}
+
+@media(min-width:960px){
+  .top nav{display:flex}
+  .layout{grid-template-columns:1fr 40%}
+  .content{grid-column:1;grid-row:1}
+  .dots{display:flex;gap:6px}
+  .dots i{width:22px;height:2px;background:rgba(29,27,26,.18)}
+  .dots i.on{background:var(--ink)}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .grid figure:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .quotes{grid-template-columns:1fr 1fr}
+  footer{grid-template-columns:1.2fr 1fr}
+  .bar{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ---------- the polish journey scene ---------- */
+.journey{background:#0b0a0a;color:#f3eee6;position:relative;border:0;padding:0}
+.scene{position:relative;height:100vh;height:100svh;overflow:hidden;clip-path:inset(0 0 0 0 round 0px)}
+.scene svg.photo{position:absolute;inset:0;width:100%;height:100%}
+.scene .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(11,10,10,.75) 100%)}
+.cure{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 40% 55%,rgba(160,130,255,.22),transparent 50%);mix-blend-mode:screen}
+.intro{position:absolute;inset-inline:clamp(18px,5vw,64px);top:clamp(70px,12vh,120px);z-index:3}
+.intro h1{font-size:clamp(44px,5.8vw,90px);color:#f6f1ea}
+@media(min-width:960px){.intro,.step-text{max-width:34%}}
+.intro h1 .it{font-style:italic}
+.intro p{color:#b8afa6;max-width:34ch;margin-top:14px;font-size:17px}
+.intro .btn{margin-top:22px;background:#f3eee6;color:#0b0a0a;border-color:#f3eee6}
+.step-text{position:absolute;z-index:3;inset-inline-start:clamp(18px,5vw,64px);top:clamp(80px,14vh,130px);max-width:30ch;opacity:0}
+.step-text b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.4vw,60px);line-height:1.05;color:#f6f1ea}
+.step-text p{color:#b8afa6;margin-top:12px;font-size:16px}
+.counter{position:absolute;z-index:3;inset-inline-end:clamp(18px,5vw,64px);bottom:clamp(20px,5vh,48px);font-family:var(--serif);font-weight:300;font-size:clamp(84px,13vw,190px);line-height:.8;color:#f6f1ea;direction:ltr;display:flex;align-items:flex-end;gap:10px}
+.counter small{font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:#8d847c;line-height:1.4;margin-bottom:10px}
+.meta{position:absolute;z-index:3;inset-inline-start:clamp(18px,5vw,64px);bottom:clamp(26px,5.5vh,56px);font-size:12px;letter-spacing:.18em;color:#8d847c;display:flex;gap:14px;align-items:center}
+.meta .bar-p{width:120px;height:1px;background:#3a3532;position:relative;overflow:hidden}
+.meta .bar-p i{position:absolute;inset:0;background:#f3eee6;transform:scaleX(0);transform-origin:right}
+.shade-pick{position:absolute;z-index:4;inset-inline-start:clamp(18px,5vw,64px);top:calc(clamp(80px,14vh,130px) + 150px);display:flex;flex-wrap:wrap;gap:8px;max-width:360px;opacity:0;pointer-events:none}
+.shade-pick.live{pointer-events:auto}
+.journey .chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#f3eee6}
+.journey .chip[aria-pressed=true]{border-color:#f3eee6}
+@media(max-width:959px){
+  .step-text{top:auto;bottom:clamp(150px,22vh,200px)}
+  .shade-pick{top:auto;bottom:clamp(64px,10vh,96px);max-width:none;inset-inline-end:18px}
+  .counter{bottom:auto;top:clamp(64px,9vh,90px);font-size:84px}
+  .meta{bottom:22px}
+  .intro{top:auto;bottom:clamp(90px,14vh,130px)}
+  .intro h1{font-size:46px}
+  .scene .vignette{background:linear-gradient(transparent 45%,rgba(11,10,10,.85) 88%)}
+}
+html:not(.motion) .step-text.last,html:not(.motion) .shade-pick{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<div class="demo">אתר לדוגמה של Neon. העסק והתוכן להמחשה בלבד.</div>
+<header class="top"><div class="top-in">
+  <a class="logo" href="#top">MILA<small>NAIL STUDIO</small></a>
+  <nav><a href="#menu">טיפולים</a><a href="#work">עבודות</a><a href="#care">הסטודיו</a><a href="#faq">שאלות</a></nav>
+  <a class="btn" href="#book">לקביעת תור</a>
+</div></header>
+
+<main id="top">
+  <section class="journey" aria-label="המסע של הלק">
+    <div class="scene">
+      <svg class="photo" id="photo" viewBox="200 360 900 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <filter id="gray" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.6" intercept="-.35"/><feFuncG type="linear" slope="1.6" intercept="-.35"/><feFuncB type="linear" slope="1.6" intercept="-.35"/></feComponentTransfer></filter>
+          <filter id="spec" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="4" intercept="-2.7"/><feFuncG type="linear" slope="4" intercept="-2.7"/><feFuncB type="linear" slope="4" intercept="-2.7"/></feComponentTransfer><feGaussianBlur stdDeviation=".6"/></filter>
+          <filter id="soft"><feGaussianBlur stdDeviation=".7"/></filter>
+          <filter id="edge" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+          <filter id="hl" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="1.6"/></filter>
+          <linearGradient id="streakG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <image href="img/hand.jpg" x="0" y="0" width="1400" height="789"/>
+        <g id="layers"></g>
+      </svg>
+      <div class="vignette"></div>
+      <div class="cure"></div>
+
+      <div class="intro">
+        <h1>ציפורניים<br>שמרגישות<br>כמו <span class="it">תכשיט.</span></h1>
+        <p>לק ג׳ל, בנייה ועיצוב בעבודת יד. גללי למטה ותראי איך זה קורה.</p>
+        <a class="btn" href="#book">לקביעת תור</a>
+      </div>
+      <div class="step-text"><b>הכנה.</b><p>ניקוי, עיצוב הצורה וטיפוח הקוטיקולה. כאן נקבע כמה זמן הלק יחזיק.</p></div>
+      <div class="step-text"><b>שכבת בסיס.</b><p>שכבה דקה שנצמדת לציפורן ומגינה עליה.</p></div>
+      <div class="step-text"><b>צבע.</b><p>שתי שכבות דקות, מהקוטיקולה ועד הקצה, בלי כתמים על העור.</p></div>
+      <div class="step-text"><b>ברק וייבוש.</b><p>טופ קוט וייבוש במנורת LED. זה הברק שנשאר שלושה שבועות.</p></div>
+      <div class="step-text last"><b>מוכנה.</b><p>ועכשיו הצבע שלך:</p></div>
+      <div class="shade-pick" role="group" aria-label="בחירת גוון">
+        <button class="chip" style="--c:#7a0f1e" data-name="דובדבן" aria-pressed="true"><i></i>דובדבן</button>
+        <button class="chip" style="--c:#d9a99a" data-name="נוד" aria-pressed="false"><i></i>נוד</button>
+        <button class="chip" style="--c:#efe4dc" data-name="חלבי" aria-pressed="false"><i></i>חלבי</button>
+        <button class="chip" style="--c:#3d211b" data-name="שוקולד" aria-pressed="false"><i></i>שוקולד</button>
+        <button class="chip" style="--c:#4a5136" data-name="זית" aria-pressed="false"><i></i>זית</button>
+      </div>
+      <div class="counter" aria-hidden="true"><span class="num">00</span><small>/ 05<br>שלבים</small></div>
+      <div class="meta" aria-hidden="true"><span class="bar-p"><i></i></span><span class="stage-name">גללי</span></div>
+    </div>
+  </section>
+
+  <div class="content">
+<section class="pad" id="menu" data-stage="1">
+      <h2>תפריט הטיפולים</h2>
+      <p class="lede">כל טיפול מתחיל בהכנה יסודית של הציפורן, כי ככה הלק מחזיק.</p>
+      <div class="menu">
+        <div class="row" data-service="לק ג׳ל" data-min="60"><h3>לק ג׳ל</h3><span class="price">₪120</span><p>הכנה, טיפוח קוטיקולה ולק ג׳ל</p><span class="dur">60 דק׳</span></div>
+        <div class="row" data-service="מבנה אנטומי" data-min="75"><h3>מבנה אנטומי</h3><span class="price">₪150</span><p>חיזוק שבונה את הציפורן לפי הצורה שלך</p><span class="dur">75 דק׳</span></div>
+        <div class="row" data-service="בנייה בג׳ל" data-min="90"><h3>בנייה בג׳ל</h3><span class="price">₪220</span><p>אורך וצורה לבחירתך, כולל עיצוב בסיסי</p><span class="dur">90 דק׳</span></div>
+        <div class="row" data-service="מילוי" data-min="75"><h3>מילוי</h3><span class="price">₪170</span><p>עד 4 שבועות מהבנייה</p><span class="dur">75 דק׳</span></div>
+        <div class="row" data-service="פדיקור + לק ג׳ל" data-min="60"><h3>פדיקור + לק ג׳ל</h3><span class="price">₪160</span><p>טיפוח כף הרגל ולק שמחזיק</p><span class="dur">60 דק׳</span></div>
+      </div>
+    </section>
+
+    <section class="pad" id="work" data-stage="2">
+      <h2>מהשבוע בסטודיו</h2>
+      <div class="grid">
+        <figure><img src="../../samples/nails/img/hero.jpg" alt="לק ג׳ל ורוד עדין" loading="lazy"></figure>
+        <figure><img src="../../samples/nails/img/g1.jpg" alt="עיצוב ציפורניים בעבודת יד" loading="lazy"></figure>
+        <figure><img src="../../samples/nails/img/brush.jpg" alt="ציור על ציפורן במכחול" loading="lazy"></figure>
+        <figure><img src="../../samples/nails/img/g2.jpg" alt="ציפורניים בגימור טבעי" loading="lazy"></figure>
+        <figure><img src="../../samples/nails/img/g3.jpg" alt="טיפול מניקור בסטודיו" loading="lazy"></figure>
+        <figure><img src="../../samples/nails/img/gold.jpg" alt="נוד וזהב" loading="lazy"></figure>
+      </div>
+      
+    </section>
+
+    <section class="pad" id="care" data-stage="3">
+      <h2>שעה שלמה<br>רק בשבילך.</h2>
+      <div class="care-list">
+        <div><em>01</em><b>כלים מעוקרים בכל טיפול</b><p>עיקור מלא בין לקוחה ללקוחה, וקובץ ופצירה אישיים.</p></div>
+        <div><em>02</em><b>לקוחה אחת בכל פעם</b><p>בלי המתנה ובלי רעש. קפה, מוזיקה טובה וזמן.</p></div>
+        <div><em>03</em><b>אחריות לשבוע</b><p>משהו נסדק? מתקנת בלי עלות.</p></div>
+      </div>
+      <div class="quotes">
+        <div><blockquote>"הלק מחזיק לי שלושה שבועות בלי סדק. אני כבר לא הולכת לאף אחת אחרת."</blockquote><p>שירן, לקוחה קבועה</p></div>
+        <div><blockquote>"הגעתי עם תמונה מפינטרסט ויצאתי עם בדיוק מה שרציתי."</blockquote><p>נועה, לקוחה חדשה</p></div>
+      </div>
+    </section>
+
+    <section class="pad book" id="book" data-stage="4">
+      <h2>קביעת תור</h2>
+      <p class="lede">בוחרים טיפול, יום ושעה, וההודעה נשלחת אליי בוואטסאפ. אאשר תוך כמה שעות.</p>
+      <div class="steps">
+        <div class="step"><h3><em>1</em>איזה טיפול?</h3><div class="opts" id="optService"></div></div>
+        <div class="step"><h3><em>2</em>באיזה יום?</h3><div class="opts dates" id="optDate"></div></div>
+        <div class="step"><h3><em>3</em>באיזו שעה?</h3><div class="opts" id="optTime"></div></div>
+        <div class="step"><h3><em>4</em>איך קוראים לך?</h3><input class="field" id="name" autocomplete="given-name" placeholder="שם פרטי"></div>
+        <div class="step">
+          <div class="summary" id="summary" aria-live="polite">בחרי טיפול, יום ושעה.</div>
+          <a class="btn send" id="send" href="https://wa.me/972500000000" aria-disabled="true">שליחת בקשה בוואטסאפ</a>
+          <p class="note">השעה תאושר סופית בוואטסאפ. אפשר גם פשוט <a href="https://wa.me/972500000000" style="text-decoration:underline">לשלוח הודעה</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pad" id="faq">
+      <h2>שאלות</h2>
+      <details><summary>כמה זמן הלק מחזיק?</summary><p>בדרך כלל שלושה עד ארבעה שבועות, תלוי בקצב הצמיחה ובשמירה. אחרי כל טיפול תקבלי הסבר קצר איך לשמור עליו.</p></details>
+      <details><summary>אפשר להגיע עם תמונה של עיצוב?</summary><p>בטח. שלחי אותה עם בקשת התור ונבדוק יחד מה מתאים לציפורן שלך.</p></details>
+      <details><summary>מה אם צריך לבטל?</summary><p>אפשר לבטל או להזיז עד 24 שעות לפני התור, בהודעה בוואטסאפ.</p></details>
+    </section>
+
+    <footer class="pad">
+      <div><h2>נתראה בסטודיו.</h2><p style="margin-top:12px">דיזנגוף 100, תל אביב<br><span style="color:var(--muted);font-size:14px">הכתובת המדויקת נשלחת עם אישור התור</span></p>
+        <div class="links" style="margin-top:20px"><a class="btn" href="#book">לקביעת תור</a><a class="btn ghost" href="https://waze.com/ul?q=%D7%93%D7%99%D7%96%D7%A0%D7%92%D7%95%D7%A3%20100%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91">ניווט בוויז</a><a class="btn ghost" href="https://instagram.com/">אינסטגרם</a></div></div>
+      <div><table id="hours" data-open="10:00" data-close="19:00" data-fri-close="13:00"><tr><td>ראשון–חמישי</td><td>10:00–19:00</td></tr><tr><td>שישי</td><td>09:00–13:00</td></tr><tr><td>שבת</td><td>סגור</td></tr></table>
+        <p class="credit" style="margin-top:24px">© MILA nail studio · נבנה ב-<a href="../../index.html" style="text-decoration:underline">Neon</a></p></div>
+    </footer>
+  </div>
+</main>
+
+<div class="bar"><a href="#book">לקביעת תור</a></div>
+
+<script>document.documentElement.classList.add('js')</script>
+<script src="../../assets/js/gsap.min.js" defer></script>
+<script src="../../assets/js/ScrollTrigger.min.js" defer></script>
+<script>
+(function(){
+  var WA='972500000000';
+  var SVGNS='http://www.w3.org/2000/svg';
+  // nail outlines traced on img/hand.jpg (1400x789 space): outline, cuticle point, tip point
+  var NAILS=[
+    {p:[[710,445],[740,436],[760,447],[757,480],[742,515],[732,532],[720,522],[702,500],[699,470],[702,450]],c:[734,440],t:[732,532]},
+    {p:[[350,617.5],[353.8,602.5],[362.5,585],[375,567.5],[390,553.8],[402.5,547.5],[407.5,555],[400,580],[385,605],[370,622.5],[357.5,625.5]],c:[404,549],t:[352,622]},
+    {p:[[265,672.5],[263.8,657.5],[268.8,635],[277.5,612.5],[287.5,595],[298.8,583.8],[308.8,582.5],[312.5,600],[311.3,625],[310,650],[306.3,667.5],[292.5,675],[277.5,677]],c:[306,584],t:[266,674]},
+    {p:[[258.8,630],[261.3,610],[267.5,590],[275,575],[282.5,570],[285,585],[280,605],[272.5,625],[265,636]],c:[281,571],t:[260,633]},
+    {p:[[275,490],[277.5,472.5],[283.8,455],[291.3,442.5],[298.8,447.5],[296.3,467.5],[290,485],[282.5,497.5]],c:[296,444],t:[277,494]}
+  ];
+  function smooth(pts){ // closed Catmull-Rom -> cubic bezier
+    var n=pts.length,d='M'+pts[0][0]+' '+pts[0][1];
+    for(var i=0;i<n;i++){var p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+      d+='C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0]+' '+p2[1]}
+    return d+'Z';
+  }
+  function el(t,a,parent){var e=document.createElementNS(SVGNS,t);for(var k in a)e.setAttribute(k,a[k]);if(parent)parent.appendChild(e);return e}
+  var svg=document.getElementById('photo'),defs=svg.querySelector('defs'),L=document.getElementById('layers');
+  var gBase=el('g',{},L),gColor=el('g',{},L),gGloss=el('g',{opacity:0},L),stops={base:[],color:[]};
+  var allClip=el('clipPath',{id:'allNails'},defs);
+  NAILS.forEach(function(n,i){
+    var d=smooth(n.p);
+    el('path',{d:d},el('clipPath',{id:'nc'+i},defs));
+    el('path',{d:d},allClip);
+    ['base','color'].forEach(function(kind){
+      var g=el('linearGradient',{id:kind+'G'+i,gradientUnits:'userSpaceOnUse',x1:n.c[0],y1:n.c[1]-6,x2:n.t[0],y2:n.t[1]+4},defs);
+      var s1=el('stop',{offset:0,'stop-color':'#fff'},g),s2=el('stop',{offset:0,'stop-color':'#000'},g);
+      var m=el('mask',{id:kind+'M'+i,maskUnits:'userSpaceOnUse',x:0,y:0,width:1400,height:789},defs);
+      el('path',{d:d,fill:'url(#'+kind+'G'+i+')',filter:'url(#soft)'},m);
+      stops[kind].push([s1,s2]);
+      var grp=el('g',{mask:'url(#'+kind+'M'+i+')'},kind==='base'?gBase:gColor);
+      if(kind==='base'){
+        el('path',{d:d,fill:'#fff5f0',opacity:.32},grp);
+      }else{
+        el('path',{d:d,class:'polish',opacity:.9},grp).style.fill='var(--polish)';
+        var im=el('image',{href:'img/hand.jpg',x:0,y:0,width:1400,height:789,'clip-path':'url(#nc'+i+')',filter:'url(#gray)',opacity:.9},grp);
+        im.style.mixBlendMode='soft-light';
+        el('path',{d:d,fill:'none',stroke:'#000','stroke-width':5,opacity:.35,filter:'url(#edge)','clip-path':'url(#nc'+i+')'},grp);
+      }
+    });
+  });
+  // gloss: real highlights of the photo + a moving streak, only on the nails
+  NAILS.forEach(function(n,i){ // a soft reflection along each nail, like a real top coat
+    var dx=n.t[0]-n.c[0],dy=n.t[1]-n.c[1],len=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)*180/Math.PI;
+    var px=-dy/len,py=dx/len,off=len*.12,cx=n.c[0]+dx*.42+px*off,cy=n.c[1]+dy*.42+py*off;
+    var g=el('g',{'clip-path':'url(#nc'+i+')'},gGloss);
+    el('ellipse',{cx:0,cy:0,rx:len*.36,ry:Math.max(2.2,len*.05),fill:'#fff',opacity:.75,filter:'url(#hl)',transform:'translate('+cx.toFixed(1)+' '+cy.toFixed(1)+') rotate('+ang.toFixed(1)+')'},g);
+    el('ellipse',{cx:0,cy:0,rx:len*.1,ry:Math.max(1.2,len*.025),fill:'#fff',opacity:.9,transform:'translate('+(n.c[0]+dx*.2+px*off*1.2).toFixed(1)+' '+(n.c[1]+dy*.2+py*off*1.2).toFixed(1)+') rotate('+ang.toFixed(1)+')'},g);
+  });
+  var streakWrap=el('g',{'clip-path':'url(#allNails)'},L);
+  var streak=el('rect',{x:-120,y:380,width:90,height:360,fill:'url(#streakG)',opacity:0,transform:'skewX(-20)'},streakWrap);
+  streak.style.mixBlendMode='screen';
+  var sp=el('path',{d:'M0-16L3.5-3.5 16 0 3.5 3.5 0 16-3.5 3.5-16 0-3.5-3.5Z',fill:'#fff',opacity:0,transform:'translate(752 452) scale(.0001)'},L);
+
+  // mobile framing: focus on the fingertips
+  var mq=matchMedia('(max-width: 959px)');
+  function frame(){svg.setAttribute('viewBox',mq.matches?'235 420 300 290':'210 380 820 390')}
+  frame();mq.addEventListener('change',frame);
+
+  // shade picker
+  var shade='דובדבן';
+  function setShade(c){document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});document.documentElement.style.setProperty('--polish',c.style.getPropertyValue('--c'));shade=c.dataset.name;update()}
+  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){setShade(c)})});
+
+  // booking
+  var st={s:null,d:null,t:null};
+  var oS=document.getElementById('optService'),oD=document.getElementById('optDate'),oT=document.getElementById('optTime');
+  function opt(parent,label,sub,val,key){
+    var b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed','false');
+    b.innerHTML=label+(sub?'<small>'+sub+'</small>':'');
+    b.addEventListener('click',function(){parent.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===b)});st[key]=val;if(key==='d')times();update()});
+    parent.appendChild(b);return b;
+  }
+  document.querySelectorAll('.row[data-service]').forEach(function(r){opt(oS,r.dataset.service,r.querySelector('.price').textContent+' · '+r.dataset.min+' דק׳',r.dataset.service,'s')});
+  var days=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],short=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'],now=new Date();
+  for(var i=1,n=0;n<12&&i<20;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(d.getDay()===6)continue;n++;
+    opt(oD,short[d.getDay()],d.getDate()+'.'+(d.getMonth()+1),{day:days[d.getDay()],date:d.getDate()+'.'+(d.getMonth()+1),fri:d.getDay()===5},'d')}
+  var H=document.getElementById('hours');
+  function times(){oT.innerHTML='';st.t=null;var fri=st.d&&st.d.fri,open=fri?9:parseInt(H.dataset.open),close=parseInt(fri?H.dataset.friClose:H.dataset.close);
+    for(var h=open;h<close;h++){var t=(h<10?'0':'')+h+':00';opt(oT,t,'',t,'t')}}
+  times();
+  var nameEl=document.getElementById('name'),sum=document.getElementById('summary'),send=document.getElementById('send');
+  nameEl.addEventListener('input',update);
+  function update(){
+    if(!(st.s&&st.d&&st.t)){sum.textContent=(st.s?st.s+(st.d?' · יום '+st.d.day+' '+st.d.date:'')+'. ':'')+'בחרי '+(!st.s?'טיפול, יום ושעה.':!st.d?'יום ושעה.':'שעה.');send.setAttribute('aria-disabled','true');return}
+    var msg='היי, אשמח לקבוע תור ל'+st.s+' ביום '+st.d.day+' '+st.d.date+' בשעה '+st.t+'. גוון: '+shade+'.'+(nameEl.value.trim()?' שמי '+nameEl.value.trim()+'.':'');
+    sum.textContent=st.s+' · יום '+st.d.day+' '+st.d.date+' · '+st.t+' · גוון '+shade;
+    send.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);send.setAttribute('aria-disabled','false');
+  }
+
+  function finished(){stops.base.concat(stops.color).forEach(function(s){s[0].setAttribute('offset',1);s[1].setAttribute('offset',1)});gGloss.setAttribute('opacity',1)}
+
+  window.addEventListener('DOMContentLoaded',function(){
+    if(!window.gsap){finished();return}
+    gsap.registerPlugin(ScrollTrigger);
+    var mm=gsap.matchMedia();
+    mm.add({motion:'(prefers-reduced-motion: no-preference)',reduce:'(prefers-reduced-motion: reduce)'},function(c){
+      if(c.conditions.reduce){finished();document.querySelector('.counter .num').textContent='05';return}
+      document.documentElement.classList.add('motion');
+      var texts=gsap.utils.toArray('.step-text'),names=['הכנה','בסיס','צבע','ברק','מוכנה'];
+      var num=document.querySelector('.counter .num'),nm=document.querySelector('.stage-name'),bar=document.querySelector('.meta .bar-p i');
+      var pick=document.querySelector('.shade-pick');
+      var prog={v:0};
+      function paint(kind,delay,tl){ // stroke each nail from cuticle to tip, one after another
+        stops[kind].forEach(function(s,i){
+          var o={p:-.15};
+          tl.to(o,{p:1.05,duration:.5,ease:'power1.inOut',onUpdate:function(){var v=Math.max(0,Math.min(1,o.p));s[0].setAttribute('offset',v);s[1].setAttribute('offset',Math.min(1,v+.12))}},delay+i*.12);
+        });
+      }
+      var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.journey',start:'top top',end:'+=480%',pin:'.scene',scrub:.8,
+        onUpdate:function(s){var t=tl.time(),k=Math.max(0,Math.min(4,Math.floor((t-.3)/1)));num.textContent=t<.3?'00':'0'+(k+1);nm.textContent=t<.3?'גללי':names[k];bar.style.transform='scaleX('+s.progress+')';pick.classList.toggle('live',s.progress>.76&&s.progress<.93)}}});
+      // 0: intro out, prep in, gentle push-in on the hand
+      tl.to('.intro',{opacity:0,y:-30,duration:.5},0).fromTo('.counter',{opacity:0},{opacity:1,duration:.3},.3)
+        .fromTo(svg,{scale:1.06},{scale:1,duration:5,transformOrigin:'50% 50%'},0)
+        .to(texts[0],{opacity:1,duration:.3},.4).to(texts[0],{opacity:0,duration:.3},1.2);
+      // 1: base coat
+      tl.to(texts[1],{opacity:1,duration:.3},1.4); paint('base',1.4,tl); tl.to(texts[1],{opacity:0,duration:.3},2.2);
+      // 2: colour
+      tl.to(texts[2],{opacity:1,duration:.3},2.4); paint('color',2.4,tl); tl.to(texts[2],{opacity:0,duration:.3},3.2);
+      // 3: top coat + LED cure
+      tl.to(texts[3],{opacity:1,duration:.3},3.4)
+        .to(gGloss,{attr:{opacity:1},duration:.5},3.4)
+        .to(streak,{attr:{opacity:1},duration:.05},3.4)
+        .fromTo(streak,{x:0},{x:900,duration:.8},3.45)
+        .to('.cure',{opacity:1,duration:.25},3.6).to('.cure',{opacity:0,duration:.3},3.9)
+        .to(texts[3],{opacity:0,duration:.3},4.2);
+      // 4: finished + shade picker
+      tl.to(texts[4],{opacity:1,duration:.3},4.4).to(pick,{opacity:1,duration:.3},4.5)
+        .to(sp,{attr:{opacity:1,transform:'translate(752 452) scale(1)'},duration:.25},4.5)
+        .to(sp,{attr:{opacity:0},duration:.2},4.85)
+        .to({},{duration:.15},5)
+        // exit: the scene folds into a card and the studio page rises over it
+        .to('.scene',{clipPath:'inset(5% 4% 5% 4% round 28px)',duration:.6,ease:'power2.inOut'},5.15)
+        .to(svg,{scale:.94,duration:.6,ease:'power2.inOut'},5.15)
+        .to(['.counter','.meta','.step-text.last','.shade-pick'],{opacity:0,duration:.3},5.35);
+      gsap.utils.toArray('.row,.care-list div,.grid figure,.quotes > div').forEach(function(e){
+        gsap.from(e,{y:24,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%',once:true}});
+      });
+    });
+    window.addEventListener('load',function(){ScrollTrigger.refresh()});
+  });
+})();
+</script>
+</body>
+</html>
