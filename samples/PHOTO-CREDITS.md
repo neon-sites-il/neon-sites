@@ -18,3 +18,4 @@ Do not sell the photos unaltered or imply the people shown endorse a business.
 GSAP 3.15.1 (assets/js) is under the GSAP Standard "no charge" license, free for commercial use: https://gsap.com/standard-license
 - templates/nails/img/hand.jpg: https://www.pexels.com/photo/close-up-photo-of-person-s-hand-7298694/
 - templates/nails/img/manicure.mp4: https://www.pexels.com/video/hands-hand-professional-tools-3997849/ (cottonbro studio)
+- templates/nails-hero/img (nail.jpg): Pexels, same photo as samples/nails/img/g2.jpg
